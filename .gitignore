@@ -1,0 +1,344 @@
+# =====================================================================
+# ADAPTIQ — repository ignore rules
+# Keep this file in sync with the stack documented in Documents/03_Architecture.docx
+# =====================================================================
+
+# ---------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[codz]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+/lib/
+/lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py.cover
+*.lcov
+.hypothesis/
+.pytest_cache/
+cover/
+htmlcov-report/
+
+# Translations
+*.mo
+*.pot
+
+# Django / Flask / Scrapy (kept for compatibility)
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+instance/
+.webassets-cache
+.scrapy
+
+# Sphinx documentation
+docs/_build/
+
+# PyBuilder
+.pybuilder/
+target/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IPython
+profile_default/
+ipython_config.py
+
+# pyenv
+# .python-version
+
+# pipenv / poetry / pdm / pixi lock notes are retained from the upstream template
+.pdm-python
+.pdm-build/
+.pixi/*
+!.pixi/config.toml
+
+# PEP 582
+__pypackages__/
+
+# Celery
+celerybeat-schedule*
+celerybeat.pid
+
+# Redis
+*.rdb
+*.aof
+*.pid
+
+# RabbitMQ / ActiveMQ
+mnesia/
+rabbitmq/
+rabbitmq-data/
+activemq-data/
+
+# SageMath parsed files
+*.sage.py
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre / pytype
+.pyre/
+.pytype/
+
+# Cython debug symbols
+cython_debug/
+
+# Abstra
+.abstra/
+
+# Ruff
+.ruff_cache/
+
+# PyPI configuration
+.pypirc
+
+# Marimo
+marimo/_static/
+marimo/_lsp/
+__marimo__/
+
+# Streamlit secrets
+.streamlit/secrets.toml
+
+# Code Runner scratch files
+tempCodeRunnerFile.py
+
+# ---------------------------------------------------------------------
+# Virtual environments
+# ---------------------------------------------------------------------
+.env
+.envrc
+.venv
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+conda-meta/
+
+# ---------------------------------------------------------------------
+# Environment files and secrets
+# ---------------------------------------------------------------------
+# Local environment files are never committed.
+.env.*
+!.env.example
+*.env.local
+.secrets
+.secrets.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.jks
+*.keystore
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+credentials.json
+service-account*.json
+*.secret
+
+# ---------------------------------------------------------------------
+# Node.js / React / Vite
+# ---------------------------------------------------------------------
+node_modules/
+.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+.pnpm-store/
+
+# Build output
+dist/
+dist-ssr/
+build/
+.vite/
+.vite-inspect/
+*.local
+*.tsbuildinfo
+
+# ---------------------------------------------------------------------
+# Logs
+# ---------------------------------------------------------------------
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+firebase-debug.log*
+firebase-debug.*.log*
+
+# ---------------------------------------------------------------------
+# Test coverage and reports
+# ---------------------------------------------------------------------
+coverage/
+coverage-final.json
+.nyc_output/
+playwright-report/
+playwright/.cache/
+test-results/
+blob-report/
+junit.xml
+.allure/
+
+# ---------------------------------------------------------------------
+# IDE and editor configuration
+# ---------------------------------------------------------------------
+.idea/
+.vscode/
+!.vscode/extensions.json
+*.swp
+*.swo
+*.sublime-project
+*.sublime-workspace
+.project
+.classpath
+.settings/
+*.iml
+*.code-workspace
+.abstra/
+.history/
+
+# ---------------------------------------------------------------------
+# Operating system and temporary files
+# ---------------------------------------------------------------------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+*.tmp
+*.temp
+*.bak
+*.orig
+*.rej
+~$*
+*~
+tmp/
+temp/
+
+# ---------------------------------------------------------------------
+# Datasets and generated data artifacts
+# ---------------------------------------------------------------------
+# Only curated, licensed, non-sensitive sources belong in version control.
+datasets/raw/*
+!datasets/raw/.gitkeep
+datasets/processed/*
+!datasets/processed/.gitkeep
+datasets/training/*
+!datasets/training/.gitkeep
+datasets/evaluation/*
+!datasets/evaluation/.gitkeep
+datasets/**/*.csv
+datasets/**/*.tsv
+datasets/**/*.parquet
+datasets/**/*.feather
+datasets/**/*.jsonl
+datasets/**/*.zip
+datasets/**/*.tar.gz
+data/
+*.sqlite
+*.sqlite3
+
+# ---------------------------------------------------------------------
+# Machine learning artifacts and model checkpoints
+# ---------------------------------------------------------------------
+*.pkl
+*.pickle
+*.joblib
+*.h5
+*.hdf5
+*.onnx
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.model
+*.bin
+mlruns/
+artifacts/
+ml_engine/artifacts/*
+!ml_engine/artifacts/.gitkeep
+checkpoints/
+runs/
+wandb/
+lightning_logs/
+tensorboard/
+*.tfevents.*
+
+# ---------------------------------------------------------------------
+# Docker / container scratch
+# ---------------------------------------------------------------------
+.docker/
+docker-compose.override.yml
+
+# ---------------------------------------------------------------------
+# Execution sandbox scratch space
+# ---------------------------------------------------------------------
+execution/tmp/
+execution/work/
+*.sandbox
+
+# ---------------------------------------------------------------------
+# Local tooling state
+# ---------------------------------------------------------------------
+.freebuff/

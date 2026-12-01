@@ -1,0 +1,84 @@
+name: Bug report
+description: Report a reproducible defect in ADAPTIQ.
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a problem.
+
+        **Do not include secrets, credentials, private learner data, or hidden test cases.**
+        Security vulnerabilities must be reported privately — see [SECURITY.md](../blob/main/SECURITY.md).
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What went wrong, in one or two sentences.
+      placeholder: Submitting a Python solution returns 500 instead of a submission status.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Exact steps, starting from a known state.
+      placeholder: |
+        1. Sign in as a learner
+        2. Open question <slug>
+        3. Select Python and submit the starter code
+        4. Observe the response
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+      description: Include the exact error message, status code, or stack trace.
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, browser, Python/Node/PostgreSQL versions, and the branch or commit.
+      placeholder: |
+        OS: Windows 11
+        Node: 20.x
+        Python: 3.12.x
+        PostgreSQL: 16.x
+        Branch/commit: main @ 5c43868
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs or screenshots (redacted)
+      description: Paste only what is needed to reproduce. Remove tokens, cookies, passwords, and personal data.
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Recent changes, whether it is consistent, and anything already ruled out.
+
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Confirmation
+      options:
+        - label: I have removed secrets, credentials, private learner data, and hidden test cases from this report.
+          required: true
+        - label: I searched existing issues and this is not a duplicate.
+          required: true

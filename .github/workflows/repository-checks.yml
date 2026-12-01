@@ -1,0 +1,70 @@
+name: Repository Checks
+
+# Minimal foundation checks. This workflow validates repository standards only;
+# build, test, and lint pipelines are added once backend and frontend code exist.
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+permissions:
+  contents: read
+
+jobs:
+  foundation:
+    name: Repository foundation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify required foundation files
+        shell: bash
+        run: |
+          set -euo pipefail
+          required=(
+            README.md
+            CHANGELOG.md
+            CONTRIBUTING.md
+            SECURITY.md
+            LICENSE
+            .gitignore
+            .env.example
+            .github/PULL_REQUEST_TEMPLATE.md
+            .github/ISSUE_TEMPLATE/bug_report.yml
+            .github/ISSUE_TEMPLATE/feature_request.yml
+          )
+          status=0
+          for file in "${required[@]}"; do
+            if [[ ! -f "$file" ]]; then
+              echo "::error file=$file::Required foundation file is missing."
+              status=1
+            fi
+          done
+          exit "$status"
+
+      - name: Verify ADAPTIQ reference documents
+        shell: bash
+        run: |
+          set -euo pipefail
+          count=$(find Documents -maxdepth 1 -name '*.docx' -type f | wc -l)
+          echo "Found $count reference documents in Documents/."
+          if [[ "$count" -ne 15 ]]; then
+            echo "::error::Expected 15 ADAPTIQ reference documents, found $count. The specification set must be preserved."
+            exit 1
+          fi
+
+      - name: Guard against tracked secret-like files
+        shell: bash
+        run: |
+          set -euo pipefail
+          tracked=$(git ls-files)
+          matches=$(printf '%s\n' "$tracked" | grep -E '(^|/)(\.env|\.env\.(local|development|production|test|staging)|id_rsa|id_ed25519|credentials\.json)$|\.(pem|key|pfx|p12|jks|keystore)$' || true)
+          if [[ -n "$matches" ]]; then
+            printf 'Tracked files that may contain secrets:\n%s\n' "$matches"
+            echo "::error::A secret-like file is tracked. Remove it, add it to .gitignore, and rotate the secret."
+            exit 1
+          fi
+          echo "No tracked secret-like files found."

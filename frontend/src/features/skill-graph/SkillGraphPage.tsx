@@ -384,11 +384,13 @@ function GraphToolButton({
  */
 function GraphTools({
   nodes,
+  edgeCount,
   selectedId,
   matchIds,
   inspected,
 }: {
   nodes: FlowNode[];
+  edgeCount: number;
   selectedId: string | null;
   matchIds: string[];
   /** Node under the pointer, keyboard focus, or selection — named at full size. */
@@ -440,6 +442,15 @@ function GraphTools({
             icon={<Search aria-hidden="true" className="size-3.5" />}
           />
         </div>
+
+        {/*
+          The graph totals live in this panel rather than in a second floating
+          chip: at 390px the top-right chip covered the Focus and Matches
+          buttons. One panel keeps every control reachable at every width.
+        */}
+        <p className="px-2 pb-0.5 pt-1 text-2xs text-muted">
+          {nodes.length} concepts · {edgeCount} prerequisites
+        </p>
 
         {/*
           The fitted graph scales node cards down with the canvas, so their own
@@ -519,7 +530,13 @@ function GraphCanvas({ nodes, edges, datasetKey, selectedId, matchIds, onSelect,
         >
           <Background color={graphColors.canvas} gap={26} size={1} />
           <Controls showInteractive={false} />
-          <GraphTools nodes={nodes} selectedId={selectedId} matchIds={matchIds} inspected={inspected} />
+          <GraphTools
+            nodes={nodes}
+            edgeCount={edges.length}
+            selectedId={selectedId}
+            matchIds={matchIds}
+            inspected={inspected}
+          />
           <MiniMap
             ariaLabel="Skill graph overview map"
             pannable
@@ -532,11 +549,6 @@ function GraphCanvas({ nodes, edges, datasetKey, selectedId, matchIds, onSelect,
             nodeStrokeWidth={0}
             nodeBorderRadius={2}
           />
-          <Panel position="top-right">
-            <p className="rounded-sm border border-line bg-surface/90 px-2.5 py-1.5 text-2xs text-muted backdrop-blur">
-              {nodes.length} concepts · {edges.length} prerequisites
-            </p>
-          </Panel>
         </ReactFlow>
         <AutoFitView containerRef={containerRef} datasetKey={datasetKey} nodeCount={nodes.length} />
       </div>

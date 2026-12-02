@@ -64,9 +64,15 @@ export function SkillGraphNode({ data }: NodeProps) {
           ? 'border-brand-line ring-1 ring-brand/30'
           : 'border-line hover:border-line-strong';
 
-  // Selection dominates search: a connected node stays readable, an unrelated
+  // Selection dominates search: a selected or connected node keeps full
+  // opacity even when the current search does not match it, while an unrelated
   // node recedes but never disappears.
-  const opacityClass = node.emphasis === 'faded' ? 'opacity-40' : node.dimmed ? 'opacity-30' : '';
+  const opacityClass =
+    node.emphasis === 'faded'
+      ? 'opacity-40'
+      : node.emphasis === 'normal' && node.dimmed
+        ? 'opacity-30'
+        : '';
 
   return (
     <div

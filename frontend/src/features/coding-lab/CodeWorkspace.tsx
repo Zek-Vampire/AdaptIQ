@@ -9,6 +9,8 @@ import { cn } from '@/lib/utils';
 import type { Language } from '@/types/domain';
 import { MONACO_LANGUAGE_IDS } from '@/types/domain';
 
+import { EDITOR_THEME_NAME, editorTheme } from './editor-theme';
+
 export interface CodeWorkspaceProps {
   language: Language;
   value: string;
@@ -82,36 +84,9 @@ export function CodeWorkspace({
       language={MONACO_LANGUAGE_IDS[language]}
       value={value}
       onChange={(next) => onChange(next ?? '')}
-      theme="adaptiq-dark"
+      theme={EDITOR_THEME_NAME}
       beforeMount={(monaco) => {
-        monaco.editor.defineTheme('adaptiq-dark', {
-          base: 'vs-dark',
-          inherit: true,
-          rules: [
-            // Comments and gutter numbers are 11-13px text: keep them above
-            // 4.5:1 against editor.background rather than the near-invisible
-            // Monaco defaults.
-            { token: 'comment', foreground: '93A1B3', fontStyle: 'italic' },
-            { token: 'keyword', foreground: '168BFF' },
-            { token: 'string', foreground: 'A8C6E8' },
-            { token: 'number', foreground: 'F02D3A' },
-            { token: 'type', foreground: 'F1F5FA' },
-          ],
-          colors: {
-            'editor.background': '#0D1219',
-            'editor.foreground': '#F1F5FA',
-            'editorLineNumber.foreground': '#6F7E92',
-            'editorLineNumber.activeForeground': '#A7B4C4',
-            'editor.lineHighlightBackground': '#151B24',
-            'editor.selectionBackground': '#168BFF33',
-            'editorCursor.foreground': '#168BFF',
-            'editorIndentGuide.background1': '#1E2836',
-            'editorWidget.background': '#1D2634',
-            'editorSuggestWidget.background': '#1D2634',
-            'editorGutter.background': '#0D1219',
-            'scrollbarSlider.background': '#313D4E66',
-          },
-        });
+        monaco.editor.defineTheme(EDITOR_THEME_NAME, editorTheme);
       }}
       loading={
         <div role="status" className="flex h-full items-center justify-center text-sm text-muted">

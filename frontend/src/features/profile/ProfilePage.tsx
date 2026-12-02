@@ -1,10 +1,10 @@
 import { useQuery } from '@tanstack/react-query';
-import { Check, Pencil, Settings, Sparkles } from 'lucide-react';
+import { Pencil, Settings, Sparkles } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 
-import { DemoDataNotice } from '@/components/common/Feedback';
+import { DemoDataNotice, SuccessNotice } from '@/components/common/Feedback';
 import { Badge } from '@/components/ui/Badge';
 import { Button, buttonStyles } from '@/components/ui/Button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/Card';
@@ -154,13 +154,7 @@ export default function ProfilePage() {
 
       <div aria-live="polite">
         {savedMessage ? (
-          <p
-            role="status"
-            className="flex items-center gap-2 rounded-md border border-brand-line/60 bg-brand-soft px-3 py-2.5 text-sm text-ice"
-          >
-            <Check aria-hidden="true" className="size-4 text-brand" />
-            {savedMessage}
-          </p>
+          <SuccessNotice>{savedMessage}</SuccessNotice>
         ) : null}
       </div>
 

@@ -29,6 +29,12 @@
   --color-surface-raised: #1a222e;
   --color-surface-overlay: #1d2634;
 
+  /* Scrims: the dimmed backdrop behind dialogs and drawers, and the
+     translucent plate under sticky headers. Both are tints of `--color-void`
+     so a scrim can never introduce a hue that is not in the palette. */
+  --color-scrim: #080b10cc;
+  --color-scrim-strong: #080b10d9;
+
   /* Borders */
   --color-line: #222b38;
   --color-line-strong: #313d4e;
@@ -65,11 +71,21 @@
   --text-4xl: 2rem; /* 32px page title */
   --text-4xl--line-height: 2.4rem;
 
+  /* Scaled-down interface previews (landing-page figures only).
+     These sit below the product scale on purpose: each figure renders a
+     miniature of a real screen at roughly 60%, where product sizes would
+     not fit. Never use them for real interface text. */
+  --text-preview-2xs: 0.5625rem; /* 9px */
+  --text-preview-2xs--line-height: 0.85rem;
+  --text-preview-xs: 0.625rem; /* 10px */
+  --text-preview-xs--line-height: 0.95rem;
+
   /* Radii */
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 14px;
   --radius-xl: 18px;
+  /* Only the mobile bottom sheet uses this: Modal is a sheet below `md`. */
   --radius-2xl: 24px;
 
   /* Shadows — controlled, never glowing */
@@ -222,18 +238,33 @@
     color: #a7b4c4 !important;
   }
 
-  /* Coding Lab split: stacked below lg, resizable columns above lg. The width
-     is a CSS variable set from the drag handle's state. */
+  /* Coding Lab split: stacked below 1100px, resizable columns above it. The
+     width is a CSS variable set from the drag handle's state. The columns only
+     appear where both panes keep a workable width; a narrower window would
+     squeeze the editor, so it keeps the stacked pane switcher instead. */
   .coding-split {
     display: grid;
     gap: 1rem;
   }
 
-  @media (min-width: 64rem) {
+  @media (min-width: 68.75rem) {
     .coding-split {
       grid-template-columns: var(--problem-width, 25rem) 0.75rem minmax(0, 1fr);
       gap: 0;
       align-items: stretch;
+    }
+  }
+
+  /* 44px minimum touch target below the desktop breakpoint, where a link or
+     inline control would otherwise be only text-height. The compact height
+     returns from `lg`, where pointer use is assumed. */
+  .tap-target {
+    min-height: 2.75rem;
+  }
+
+  @media (min-width: 64rem) {
+    .tap-target {
+      min-height: 0;
     }
   }
 }

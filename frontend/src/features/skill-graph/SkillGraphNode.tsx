@@ -50,17 +50,17 @@ export function SkillGraphNode({ data, selected }: NodeProps) {
       )}
     >
       <Handle type="target" position={Position.Left} className="!size-1.5 !border-0 !bg-line-strong" />
-      <p className="truncate text-[10px] uppercase leading-[0.85rem] tracking-[0.08em] text-muted">{node.category}</p>
-      <p className="mt-0.5 line-clamp-2 text-[13px] font-medium leading-[1.1rem] text-ice" title={node.name}>
+      <p className="truncate text-2xs uppercase leading-tight tracking-[0.08em] text-muted">{node.category}</p>
+      <p className="mt-0.5 line-clamp-2 text-sm font-medium leading-tight text-ice" title={node.name}>
         {node.name}
       </p>
 
       <div className="mt-1.5 flex items-center justify-between gap-1.5">
-        <span className="inline-flex min-w-0 items-center gap-1 text-[10px] text-muted">
+        <span className="inline-flex min-w-0 items-center gap-1 text-2xs text-muted">
           <span aria-hidden="true" className={cn('size-1.5 shrink-0 rounded-full', BAND_DOT_CLASSES[node.band])} />
           <span className="truncate">{MASTERY_BAND_LABELS[node.band]}</span>
         </span>
-        <span className="shrink-0 font-mono text-[10px] text-muted">{isUntracked ? '—' : formatPercent(node.mastery)}</span>
+        <span className="shrink-0 font-mono text-2xs text-muted">{isUntracked ? '—' : formatPercent(node.mastery)}</span>
       </div>
 
       <Handle type="source" position={Position.Right} className="!size-1.5 !border-0 !bg-line-strong" />

@@ -6,7 +6,6 @@ import {
   Code2,
   Compass,
   Gauge,
-  Layers,
   LayoutDashboard,
   MessageSquare,
   Network,
@@ -21,8 +20,12 @@ import { useEffect } from 'react';
 import type { ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 
+import { previewColors } from '@/components/charts/chart-theme';
 import { Badge } from '@/components/ui/Badge';
 import { buttonStyles } from '@/components/ui/Button';
+import { cardStyles } from '@/components/ui/Card';
+import { SectionHeading } from '@/components/ui/SectionHeading';
+import { TextLink } from '@/components/ui/TextLink';
 import { useDocumentTitle } from '@/hooks/use-document-title';
 import { cn } from '@/lib/utils';
 
@@ -70,7 +73,7 @@ function DashboardPreview() {
           ['Streak', '6d'],
         ].map(([label, value]) => (
           <div key={label} className="rounded-sm border border-line bg-surface px-2 py-1.5">
-            <p className="text-[10px] uppercase tracking-[0.08em] text-muted-dim">{label}</p>
+            <p className="text-preview-xs uppercase tracking-[0.08em] text-muted-dim">{label}</p>
             <p className="mt-0.5 font-mono text-sm text-ice">{value}</p>
           </div>
         ))}
@@ -84,8 +87,8 @@ function DashboardPreview() {
         ].map(([label, value]) => (
           <div key={label as string} className="space-y-1">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[10px] text-muted">{label}</span>
-              <span className="font-mono text-[10px] text-ice">{value}%</span>
+              <span className="text-preview-xs text-muted">{label}</span>
+              <span className="font-mono text-preview-xs text-ice">{value}%</span>
             </div>
             <MiniBar value={value as number} />
           </div>
@@ -93,8 +96,8 @@ function DashboardPreview() {
       </div>
 
       <div className="mt-2.5 rounded-sm border border-brand-line/60 bg-brand-soft px-2 py-1.5">
-        <p className="text-[10px] font-medium text-brand">Next: Recursion</p>
-        <p className="mt-0.5 text-[10px] text-muted">Weak prerequisite · call-stack tracing</p>
+        <p className="text-preview-xs font-medium text-brand">Next: Recursion</p>
+        <p className="mt-0.5 text-preview-xs text-muted">Weak prerequisite · call-stack tracing</p>
       </div>
     </PreviewFrame>
   );
@@ -104,7 +107,7 @@ function SkillGraphPreview() {
   return (
     <PreviewFrame title="Skill graph · sample data">
       <svg viewBox="0 0 300 138" className="h-auto w-full" aria-hidden="true" focusable="false">
-        <g stroke="#2a3442" strokeWidth="1">
+        <g stroke={previewColors.edge} strokeWidth="1">
           <line x1="42" y1="28" x2="120" y2="52" />
           <line x1="120" y1="52" x2="196" y2="30" />
           <line x1="120" y1="52" x2="150" y2="102" />
@@ -127,11 +130,16 @@ function SkillGraphPreview() {
                 cx={node.x}
                 cy={node.y}
                 r="18"
-                fill="#151b24"
-                stroke={node.accent ? '#168bff' : '#38424f'}
+                fill={previewColors.nodeSurface}
+                stroke={node.accent ? previewColors.nodeStrokeActive : previewColors.nodeStroke}
                 strokeWidth={node.accent ? 1.6 : 1}
               />
-              <text x={node.x} y={node.y + 3} textAnchor="middle" fill={node.accent ? '#f1f5fa' : '#8793a5'}>
+              <text
+                x={node.x}
+                y={node.y + 3}
+                textAnchor="middle"
+                fill={node.accent ? previewColors.nodeText : previewColors.nodeTextMuted}
+              >
                 {node.label}
               </text>
             </g>
@@ -147,18 +155,18 @@ function CodingLabPreview() {
     <PreviewFrame title="Coding lab · sample data">
       <div className="grid grid-cols-[0.85fr_1.15fr] gap-2">
         <div className="space-y-1.5">
-          <p className="text-[10px] font-medium text-ice">Two Sum</p>
+          <p className="text-preview-xs font-medium text-ice">Two Sum</p>
           <span className="block h-1 w-full rounded-full bg-surface-raised" />
           <span className="block h-1 w-11/12 rounded-full bg-surface-raised" />
           <span className="block h-1 w-4/5 rounded-full bg-surface-raised" />
           <span className="mt-2 block h-1 w-2/3 rounded-full bg-surface-raised" />
           <div className="mt-2 rounded-sm border border-line bg-surface px-1.5 py-1">
-            <p className="font-mono text-[9px] text-muted">Input: [2,7,11]</p>
-            <p className="font-mono text-[9px] text-muted">Output: [0,1]</p>
+            <p className="font-mono text-preview-2xs text-muted">Input: [2,7,11]</p>
+            <p className="font-mono text-preview-2xs text-muted">Output: [0,1]</p>
           </div>
         </div>
 
-        <div className="rounded-sm border border-line bg-surface-sunken px-2 py-1.5 font-mono text-[9px] leading-relaxed">
+        <div className="rounded-sm border border-line bg-surface-sunken px-2 py-1.5 font-mono text-preview-2xs leading-relaxed">
           <p>
             <span className="text-brand">def</span> <span className="text-ice">two_sum</span>
             <span className="text-muted">(nums, target):</span>
@@ -178,10 +186,10 @@ function CodingLabPreview() {
       </div>
 
       <div className="mt-2 flex items-center justify-between gap-2">
-        <span className="text-[10px] text-muted">3/4 sample tests</span>
+        <span className="text-preview-xs text-muted">3/4 sample tests</span>
         <span className="flex gap-1.5">
-          <span className="rounded-sm border border-line px-2 py-0.5 text-[10px] text-muted">Run</span>
-          <span className="rounded-sm bg-brand px-2 py-0.5 text-[10px] font-medium text-void">Submit</span>
+          <span className="rounded-sm border border-line px-2 py-0.5 text-preview-xs text-muted">Run</span>
+          <span className="rounded-sm bg-brand px-2 py-0.5 text-preview-xs font-medium text-void">Submit</span>
         </span>
       </div>
     </PreviewFrame>
@@ -206,15 +214,15 @@ function RecommendationsPreview() {
         ].map((item) => (
           <div key={item.title} className="rounded-sm border border-line bg-surface px-2 py-1.5">
             <div className="flex items-center justify-between gap-2">
-              <p className="truncate text-[10px] font-medium text-ice">{item.title}</p>
-              <span className="shrink-0 rounded-sm border border-brand-line bg-brand-soft px-1 py-0.5 text-[9px] text-brand">
+              <p className="truncate text-preview-xs font-medium text-ice">{item.title}</p>
+              <span className="shrink-0 rounded-sm border border-brand-line bg-brand-soft px-1 py-0.5 text-preview-2xs text-brand">
                 {item.reason}
               </span>
             </div>
-            <p className="mt-0.5 text-[9px] text-muted">{item.body}</p>
+            <p className="mt-0.5 text-preview-2xs text-muted">{item.body}</p>
             <div className="mt-1 flex gap-1.5">
-              <span className="rounded-sm bg-brand px-1.5 py-0.5 text-[9px] font-medium text-void">Accept</span>
-              <span className="rounded-sm border border-line px-1.5 py-0.5 text-[9px] text-muted">Dismiss</span>
+              <span className="rounded-sm bg-brand px-1.5 py-0.5 text-preview-2xs font-medium text-void">Accept</span>
+              <span className="rounded-sm border border-line px-1.5 py-0.5 text-preview-2xs text-muted">Dismiss</span>
             </div>
           </div>
         ))}
@@ -243,12 +251,12 @@ function AnalyticsPreview() {
           ['Weak', '4'],
         ].map(([label, value]) => (
           <div key={label}>
-            <p className="text-[9px] uppercase tracking-[0.08em] text-muted-dim">{label}</p>
+            <p className="text-preview-2xs uppercase tracking-[0.08em] text-muted-dim">{label}</p>
             <p className="font-mono text-xs text-ice">{value}</p>
           </div>
         ))}
       </div>
-      <p className="mt-2 text-[9px] text-muted">Mastery trend · last 30 days</p>
+      <p className="mt-2 text-preview-2xs text-muted">Mastery trend · last 30 days</p>
     </PreviewFrame>
   );
 }
@@ -412,7 +420,7 @@ export default function LandingPage() {
 
         <div className="relative mx-auto grid w-full max-w-6xl items-center gap-10 px-4 py-14 md:px-6 md:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:gap-14 lg:py-24">
           <div>
-            <Badge variant="outline" className="border-brand-line bg-brand-soft text-brand">
+            <Badge variant="brand">
               Adaptive learning for programming
             </Badge>
 
@@ -471,14 +479,12 @@ export default function LandingPage() {
       <section id="product" className="scroll-mt-20">
         <div className="mx-auto w-full max-w-6xl px-4 py-14 md:px-6 md:py-20">
           <div className="max-w-2xl">
-            <p className="text-2xs font-semibold uppercase tracking-[0.16em] text-brand">The platform</p>
-            <h2 className="mt-3 text-3xl font-semibold text-ice md:text-[2.1rem]">
-              Five surfaces, one learning model.
-            </h2>
-            <p className="mt-3 text-sm text-muted md:text-base">
-              Diagnosis, practice and progress are separate screens — but they read the same mastery record, so what you
-              see in the graph is what the recommendation is based on.
-            </p>
+            <SectionHeading
+              eyebrow="The platform"
+              title="Five surfaces, one learning model."
+              description="Diagnosis, practice and progress are separate screens — but they read the same mastery record, so what you see in the graph is what the recommendation is based on."
+              size="display"
+            />
           </div>
 
           <div className="mt-9 grid gap-4 lg:grid-cols-6">
@@ -488,7 +494,7 @@ export default function LandingPage() {
                 <article
                   key={surface.id}
                   className={cn(
-                    'flex flex-col rounded-lg border border-line bg-surface p-4 transition-colors duration-150 hover:border-line-strong',
+                    cardStyles('interactive', 'flex flex-col p-4'),
                     surface.span,
                   )}
                 >
@@ -506,13 +512,14 @@ export default function LandingPage() {
                     </div>
                   </div>
 
-                  <Link
+                  <TextLink
                     to={surface.to}
-                    className="mt-4 inline-flex min-h-11 items-center gap-1.5 self-start text-sm font-medium text-brand transition-colors hover:text-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-void"
+                    size="sm"
+                    className="mt-4 self-start"
+                    trailingIcon={<ArrowRight aria-hidden="true" className="size-3.5" />}
                   >
                     Open {surface.title.toLowerCase()}
-                    <ArrowRight aria-hidden="true" className="size-3.5" />
-                  </Link>
+                  </TextLink>
                 </article>
               );
             })}
@@ -529,14 +536,12 @@ export default function LandingPage() {
         <div className="mx-auto w-full max-w-6xl px-4 py-14 md:px-6 md:py-20">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div className="max-w-2xl">
-              <p className="text-2xs font-semibold uppercase tracking-[0.16em] text-brand">How it works</p>
-              <h2 className="mt-3 text-3xl font-semibold text-ice md:text-[2.1rem]">
-                Assess, analyse, adapt, improve.
-              </h2>
-              <p className="mt-3 text-sm text-muted md:text-base">
-                A conventional platform stops at pass or fail. ADAPTIQ closes the loop, so each attempt changes the model
-                of your understanding — and the model decides what comes next.
-              </p>
+              <SectionHeading
+                eyebrow="How it works"
+                title="Assess, analyse, adapt, improve."
+                description="A conventional platform stops at pass or fail. ADAPTIQ closes the loop, so each attempt changes the model of your understanding — and the model decides what comes next."
+                size="display"
+              />
             </div>
             <p className="max-w-xs text-xs text-muted">
               Four steps, repeated as you practise. No step depends on a hidden “AI knows best” claim.
@@ -547,7 +552,7 @@ export default function LandingPage() {
             {journeys.map((step, index) => {
               const Icon = step.icon;
               return (
-                <li key={step.title} className="rounded-lg border border-line bg-surface p-5">
+                <li key={step.title} className={cardStyles('default', 'p-5')}>
                   <div className="flex items-center justify-between gap-3">
                     <span className="flex size-9 items-center justify-center rounded-md border border-brand-line bg-brand-soft text-brand">
                       <Icon aria-hidden="true" className="size-4" />
@@ -567,20 +572,19 @@ export default function LandingPage() {
       <section id="features" className="scroll-mt-20">
         <div className="mx-auto w-full max-w-6xl px-4 py-14 md:px-6 md:py-20">
           <div className="max-w-2xl">
-            <p className="text-2xs font-semibold uppercase tracking-[0.16em] text-brand">Core features</p>
-            <h2 className="mt-3 text-3xl font-semibold text-ice md:text-[2.1rem]">
-              Built around diagnosis, not content volume.
-            </h2>
-            <p className="mt-3 text-sm text-muted md:text-base">
-              Each capability below exists to answer one question: what is the most useful thing to learn next, and why?
-            </p>
+            <SectionHeading
+              eyebrow="Core features"
+              title="Built around diagnosis, not content volume."
+              description="Each capability below exists to answer one question: what is the most useful thing to learn next, and why?"
+              size="display"
+            />
           </div>
 
           <div className="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {features.map((feature) => {
               const Icon = feature.icon;
               return (
-                <article key={feature.title} className="rounded-lg border border-line bg-surface p-5">
+                <article key={feature.title} className={cardStyles('default', 'p-5')}>
                   <span className="flex size-9 items-center justify-center rounded-md border border-line bg-surface-raised text-brand">
                     <Icon aria-hidden="true" className="size-4" />
                   </span>
@@ -598,12 +602,12 @@ export default function LandingPage() {
         <div className="mx-auto w-full max-w-6xl px-4 py-14 md:px-6 md:py-20">
           <div className="grid gap-8 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-12">
             <div>
-              <p className="text-2xs font-semibold uppercase tracking-[0.16em] text-brand">Practice languages</p>
-              <h2 className="mt-3 text-3xl font-semibold text-ice">Three languages, one prerequisite spine.</h2>
-              <p className="mt-3 text-sm text-muted">
-                Practice starts with the languages most used to teach fundamentals and prepare for interviews.
-                Additional languages are deliberately out of scope until the execution boundary is proven.
-              </p>
+              <SectionHeading
+                eyebrow="Practice languages"
+                title="Three languages, one prerequisite spine."
+                description="Practice starts with the languages most used to teach fundamentals and prepare for interviews. Additional languages are deliberately out of scope until the execution boundary is proven."
+                size="display"
+              />
               <div className="mt-6 flex flex-wrap gap-2">
                 {['Arrays', 'Strings', 'Hashing', 'Recursion', 'Trees', 'Graphs', 'Dynamic Programming'].map((topic) => (
                   <span key={topic} className="rounded-sm border border-line bg-surface px-2.5 py-1 text-xs text-muted">
@@ -615,7 +619,7 @@ export default function LandingPage() {
 
             <div className="grid gap-3 sm:grid-cols-3">
               {languages.map((language) => (
-                <article key={language.name} className="flex flex-col rounded-lg border border-line bg-surface p-4">
+                <article key={language.name} className={cardStyles('default', 'flex flex-col p-4')}>
                   <div className="flex items-center gap-2">
                     <Code2 aria-hidden="true" className="size-4 text-brand" />
                     <h3 className="text-base font-semibold text-ice">{language.name}</h3>
@@ -636,8 +640,7 @@ export default function LandingPage() {
         <div className="mx-auto w-full max-w-6xl px-4 py-14 md:px-6 md:py-20">
           <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
             <div>
-              <p className="text-2xs font-semibold uppercase tracking-[0.16em] text-brand">The adaptive approach</p>
-              <h2 className="mt-3 text-3xl font-semibold text-ice">Adaptive, not automatic.</h2>
+              <SectionHeading eyebrow="The adaptive approach" title="Adaptive, not automatic." size="display" />
               <div className="mt-4 space-y-4 text-sm text-muted md:text-base">
                 <p>
                   ADAPTIQ separates three things a simpler platform conflates: what you attempted, what the learning
@@ -656,7 +659,7 @@ export default function LandingPage() {
               </div>
             </div>
 
-            <div className="rounded-lg border border-line bg-surface p-6">
+            <div className={cardStyles('default', 'p-6')}>
               <div className="flex items-center gap-2">
                 <BookOpen aria-hidden="true" className="size-4 text-brand" />
                 <h3 className="text-lg font-semibold text-ice">Where the line is</h3>
@@ -685,17 +688,12 @@ export default function LandingPage() {
         <div className="mx-auto w-full max-w-6xl px-4 py-14 md:px-6 md:py-16">
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
             <div className="max-w-2xl">
-              <div className="flex items-center gap-2">
-                <Layers aria-hidden="true" className="size-4 text-brand" />
-                <p className="text-2xs font-semibold uppercase tracking-[0.16em] text-brand">Start here</p>
-              </div>
-              <h2 className="mt-3 text-2xl font-semibold text-ice md:text-3xl">
-                Find the concept that is actually holding you back.
-              </h2>
-              <p className="mt-2 max-w-xl text-sm text-muted">
-                Create an account, set your starting language, and open the workspace. This build runs on local sample
-                data while the learning backend is developed separately.
-              </p>
+              <SectionHeading
+                eyebrow="Start here"
+                title="Find the concept that is actually holding you back."
+                description="Create an account, set your starting language, and open the workspace. This build runs on local sample data while the learning backend is developed separately."
+                size="display"
+              />
             </div>
 
             <div className="flex flex-wrap gap-3">

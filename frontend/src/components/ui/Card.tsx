@@ -2,17 +2,37 @@ import type { HTMLAttributes, ReactNode } from 'react';
 
 import { cn } from '@/lib/utils';
 
-export function Card({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return (
-    <div
-      className={cn(
-        'rounded-lg border border-line bg-surface shadow-subtle',
-        'transition-colors duration-150 ease-standard',
-        className,
-      )}
-      {...props}
-    />
-  );
+export type CardVariant = 'default' | 'interactive' | 'inset' | 'elevated';
+
+/** Surfaces for `Card` itself: `interactive` is for link and button cards. */
+export type CardSurface = Exclude<CardVariant, 'interactive'>;
+
+const variantClasses: Record<CardVariant, string> = {
+  default: 'rounded-lg border border-line bg-surface shadow-subtle',
+  // For a card that is itself a <Link> or <button>: the focus ring and hover
+  // border live here instead of being repeated at each call site.
+  interactive:
+    'group rounded-lg border border-line bg-surface hover:border-line-strong active:border-brand-line ' +
+    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-void',
+  // A panel inset inside a card: one radius step down, on the sunken surface.
+  inset: 'rounded-md border border-line bg-surface-sunken',
+  // Raised for standalone shells such as the auth form card.
+  elevated: 'rounded-lg border border-line bg-surface shadow-raised',
+};
+
+const baseClasses = 'transition-colors duration-150 ease-standard';
+
+/** Class string for card-styled links (`<Link className={cardStyles('interactive')}>`). */
+export function cardStyles(variant: CardVariant = 'default', extra?: string): string {
+  return cn(baseClasses, variantClasses[variant], extra);
+}
+
+export interface CardProps extends HTMLAttributes<HTMLDivElement> {
+  variant?: CardSurface;
+}
+
+export function Card({ variant = 'default', className, ...props }: CardProps) {
+  return <div className={cn(cardStyles(variant), className)} {...props} />;
 }
 
 export interface CardHeaderProps extends HTMLAttributes<HTMLDivElement> {

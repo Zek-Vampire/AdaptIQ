@@ -30,3 +30,21 @@ export const tooltipStyle = {
 export const tooltipLabelStyle = { color: chartColors.text, fontSize: 12 } as const;
 
 export const cursorHighlight = { fill: 'rgba(255,255,255,0.03)' } as const;
+
+/**
+ * Concrete token values for the static interface previews on the landing page.
+ *
+ * Those figures are plain SVG, so `stroke` and `fill` need resolved colours
+ * rather than Tailwind classes — the same reason the charts live here. Values
+ * mirror `src/styles/index.css`; the two borders use the palette tokens
+ * (`line`, `line-strong`) rather than the previews' earlier near-miss greys, so
+ * a preview is drawn from the same border colours as the real graph.
+ */
+export const previewColors = {
+  edge: chartColors.grid,
+  nodeSurface: '#151B24',
+  nodeStroke: chartColors.lineStrong,
+  nodeStrokeActive: chartColors.brand,
+  nodeText: chartColors.text,
+  nodeTextMuted: chartColors.slate,
+} as const;

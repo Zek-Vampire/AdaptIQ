@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 
 import { Logo } from '@/components/common/Logo';
 import { Badge } from '@/components/ui/Badge';
+import { IconButton } from '@/components/ui/Button';
 import { Dropdown } from '@/components/ui/Dropdown';
 import { Tooltip } from '@/components/ui/Tooltip';
 import { initials } from '@/lib/utils';
@@ -19,16 +20,15 @@ export function AppTopbar({ onOpenMobileNav, onSignOut, displayName, email }: Ap
   const navigate = useNavigate();
 
   return (
-    <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b border-line bg-void/85 px-4 backdrop-blur-md md:px-6 lg:px-8">
+    <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b border-line bg-scrim-strong px-4 backdrop-blur-md md:px-6 lg:px-8">
       <div className="flex min-w-0 items-center gap-2">
-        <button
-          type="button"
-          onClick={onOpenMobileNav}
-          aria-label="Open navigation"
-          className="flex size-11 items-center justify-center rounded-md border border-line bg-surface text-ice transition-colors hover:border-line-strong md:hidden"
-        >
-          <Menu aria-hidden="true" className="size-4" />
-        </button>
+        {/* Wrapper owns the display utility: a `hidden` class on the button
+            would lose to its base `inline-flex`. */}
+        <span className="md:hidden">
+          <IconButton label="Open navigation" variant="secondary" onClick={onOpenMobileNav}>
+            <Menu aria-hidden="true" className="size-4" />
+          </IconButton>
+        </span>
         <span className="md:hidden">
           <Logo compact size="sm" />
         </span>

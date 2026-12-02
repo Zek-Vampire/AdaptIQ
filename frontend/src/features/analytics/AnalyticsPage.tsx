@@ -10,17 +10,21 @@ import { PracticeActivityChart } from '@/components/charts/PracticeActivityChart
 import { WeaknessDistributionChart } from '@/components/charts/WeaknessDistributionChart';
 import { DemoDataNotice } from '@/components/common/Feedback';
 import { Badge } from '@/components/ui/Badge';
+import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/Card';
+import { MasteryBadge } from '@/components/ui/MasteryBadge';
 import { EmptyState, ErrorState, ProgressBar, Skeleton, SkeletonCard } from '@/components/ui/States';
 import { PageHeader } from '@/components/ui/PageHeader';
+import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import { StatCard } from '@/components/ui/StatCard';
+import { TextLink } from '@/components/ui/TextLink';
 import { TBody, Table, Td, Th, THead, Tr } from '@/components/ui/Table';
 import { Tabs } from '@/components/ui/Tabs';
 import { useDocumentTitle } from '@/hooks/use-document-title';
-import { confidenceLabel, masteryBand, MASTERY_BAND_BADGE_CLASSES, MASTERY_BAND_LABELS } from '@/lib/mastery';
+import { confidenceLabel, masteryBand } from '@/lib/mastery';
 import { queryKeys } from '@/lib/query-keys';
 import { submissionStatusVariant } from '@/lib/submission-status';
-import { cn, formatDateTime, formatNumber, formatPercent } from '@/lib/utils';
+import { formatDateTime, formatNumber, formatPercent } from '@/lib/utils';
 import { api, toApiError } from '@/services';
 import type { SkillMastery } from '@/types/domain';
 import { SUBMISSION_STATUS_LABELS } from '@/types/domain';
@@ -63,9 +67,7 @@ function SkillBreakdownTable({ rows }: { rows: SkillMastery[] }) {
                 <p className="text-2xs text-muted">{row.category}</p>
               </Td>
               <Td>
-                <span className={cn('rounded-sm border px-1.5 py-0.5 text-2xs', MASTERY_BAND_BADGE_CLASSES[band])}>
-                  {MASTERY_BAND_LABELS[band]}
-                </span>
+                <MasteryBadge band={band} />
               </Td>
               <Td className="text-right font-mono text-xs">{formatPercent(row.masteryProbability)}</Td>
               <Td className="text-right font-mono text-xs text-muted">
@@ -91,29 +93,27 @@ function SkillBreakdownCards({ rows }: { rows: SkillMastery[] }) {
       {rows.map((row) => {
         const band = masteryBand(row);
         return (
-          <li key={row.skillId} className="rounded-md border border-line bg-surface-sunken p-3">
-            <div className="flex items-start justify-between gap-3">
-              <Link
-                to={`/skills/${row.skillSlug}`}
-                className="inline-flex min-h-11 min-w-0 items-center text-sm font-medium text-ice lg:min-h-0"
-              >
-                {row.skillName}
-              </Link>
-              <span
-                className={cn('shrink-0 rounded-sm border px-1.5 py-0.5 text-2xs', MASTERY_BAND_BADGE_CLASSES[band])}
-              >
-                {MASTERY_BAND_LABELS[band]}
-              </span>
-            </div>
-            <div className="mt-2">
-              <ProgressBar
-                value={row.masteryProbability}
-                size="sm"
-                tone={band === 'weak' ? 'danger' : 'brand'}
-                valueLabel={formatPercent(row.masteryProbability)}
-                label={`${row.evidenceCount} evidence · ${confidenceLabel(row.confidence)} confidence`}
-              />
-            </div>
+          <li key={row.skillId}>
+            <Card variant="inset" className="p-3">
+              <div className="flex items-start justify-between gap-3">
+                <Link
+                  to={`/skills/${row.skillSlug}`}
+                  className="inline-flex min-h-11 min-w-0 items-center text-sm font-medium text-ice lg:min-h-0"
+                >
+                  {row.skillName}
+                </Link>
+                <MasteryBadge band={band} className="shrink-0" />
+              </div>
+              <div className="mt-2">
+                <ProgressBar
+                  value={row.masteryProbability}
+                  size="sm"
+                  tone={band === 'weak' ? 'danger' : 'brand'}
+                  valueLabel={formatPercent(row.masteryProbability)}
+                  label={`${row.evidenceCount} evidence · ${confidenceLabel(row.confidence)} confidence`}
+                />
+              </div>
+            </Card>
           </li>
         );
       })}
@@ -185,27 +185,13 @@ export default function AnalyticsPage() {
       ) : null}
 
       <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
-        <div
-          role="group"
-          aria-label="Date range"
-          className="inline-flex w-fit shrink-0 gap-1 rounded-md border border-line bg-surface p-1"
-        >
-          {RANGE_OPTIONS.map((option) => (
-            <button
-              key={option.id}
-              type="button"
-              aria-pressed={range === option.id}
-              onClick={() => setRange(option.id)}
-              className={cn(
-                'min-h-11 rounded-sm px-4 text-sm font-medium transition-colors duration-150',
-                'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-void',
-                range === option.id ? 'bg-surface-raised text-ice' : 'text-muted hover:text-ice',
-              )}
-            >
-              {option.label}
-            </button>
-          ))}
-        </div>
+        <SegmentedControl
+          label="Date range"
+          value={range}
+          onChange={(id) => setRange(id as RangeId)}
+          items={RANGE_OPTIONS.map((option) => ({ id: option.id, label: option.label }))}
+          className="w-fit shrink-0"
+        />
         <p className="max-w-2xl text-xs text-muted">
           Range filters the returned practice series, accuracy and activity history. The API currently returns 12
           practice days and 8 weekly points, so 30 and 90 days show everything available; mastery and study-time charts
@@ -319,12 +305,7 @@ export default function AnalyticsPage() {
       <Card>
         <CardHeader
           actions={
-            <Link
-              to="/coding-lab"
-              className="inline-flex min-h-11 items-center text-xs text-brand transition-colors hover:text-brand-hover lg:min-h-0"
-            >
-              Open Coding Lab
-            </Link>
+            <TextLink to="/coding-lab">Open Coding Lab</TextLink>
           }
         >
           <CardTitle>Learning activity history</CardTitle>
@@ -349,13 +330,9 @@ export default function AnalyticsPage() {
               description="Submitted attempts appear here once you practise. Try a wider range, or open the Coding Lab."
               action={
                 range !== '90d' ? (
-                  <button
-                    type="button"
-                    onClick={() => setRange('90d')}
-                    className="rounded-md border border-line-strong bg-surface px-3 py-2 text-xs text-ice transition-colors hover:border-brand-line"
-                  >
+                  <Button variant="secondary" size="sm" onClick={() => setRange('90d')}>
                     Show 90 days
-                  </button>
+                  </Button>
                 ) : undefined
               }
             />

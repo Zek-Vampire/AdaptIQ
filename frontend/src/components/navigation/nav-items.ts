@@ -1,6 +1,8 @@
 import { BarChart3, BookOpen, Code2, LayoutDashboard, Layers, Network, Settings, Sparkles, User } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
+import { cn } from '@/lib/utils';
+
 export interface NavItem {
   to: string;
   label: string;
@@ -50,3 +52,19 @@ export const secondaryNav: NavItem[] = [
   { to: '/profile', label: 'Profile', description: 'Your learner record', icon: User },
   { to: '/settings', label: 'Settings', description: 'Preferences', icon: Settings },
 ];
+
+/**
+ * Shared state styling for a navigation link.
+ *
+ * The desktop rail and the mobile drawer must show the same active treatment;
+ * only their height and horizontal padding differ, so those stay at the call
+ * site. The active state is carried by the surface tint *and* the current-page
+ * `aria-current="page"` that `NavLink` renders, so it is never colour-only.
+ */
+export function navLinkStateClasses(isActive: boolean): string {
+  return cn(
+    'transition-colors duration-150 ease-standard',
+    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-void',
+    isActive ? 'bg-brand-soft text-ice' : 'text-muted hover:bg-surface-raised hover:text-ice',
+  );
+}

@@ -1,4 +1,5 @@
-import { Info, Loader2 } from 'lucide-react';
+import { Check, Info, Loader2 } from 'lucide-react';
+import type { ReactNode } from 'react';
 
 import { cn } from '@/lib/utils';
 import { isMockApi } from '@/services';
@@ -34,6 +35,28 @@ export function SkipLink() {
     >
       Skip to main content
     </a>
+  );
+}
+
+/**
+ * In-page confirmation after a successful save.
+ *
+ * `role="status"` means the message is announced without stealing focus. The
+ * Profile and Settings save confirmations share this one treatment so the same
+ * action never looks different on two screens.
+ */
+export function SuccessNotice({ children, className }: { children: ReactNode; className?: string }) {
+  return (
+    <p
+      role="status"
+      className={cn(
+        'flex items-center gap-2 rounded-md border border-brand-line/60 bg-brand-soft px-3 py-2.5 text-sm text-ice',
+        className,
+      )}
+    >
+      <Check aria-hidden="true" className="size-4 text-brand" />
+      {children}
+    </p>
   );
 }
 

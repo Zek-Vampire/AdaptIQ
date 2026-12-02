@@ -10,14 +10,16 @@ import { Badge } from '@/components/ui/Badge';
 import { buttonStyles } from '@/components/ui/Button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/Card';
 import { ErrorState, ProgressBar, SkeletonCard, Spinner } from '@/components/ui/States';
+import { MasteryBadge } from '@/components/ui/MasteryBadge';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { StatCard } from '@/components/ui/StatCard';
+import { TextLink } from '@/components/ui/TextLink';
 import { useAuth } from '@/features/auth/AuthContext';
 import { useDocumentTitle } from '@/hooks/use-document-title';
-import { masteryBand, MASTERY_BAND_BADGE_CLASSES, MASTERY_BAND_LABELS } from '@/lib/mastery';
+import { masteryBand } from '@/lib/mastery';
 import { queryKeys } from '@/lib/query-keys';
 import { submissionStatusVariant } from '@/lib/submission-status';
-import { cn, formatNumber, formatPercent, formatRelativeTime } from '@/lib/utils';
+import { formatNumber, formatPercent, formatRelativeTime } from '@/lib/utils';
 import { api, toApiError } from '@/services';
 import { SUBMISSION_STATUS_LABELS } from '@/types/domain';
 
@@ -278,12 +280,9 @@ export default function DashboardPage() {
         <Card>
           <CardHeader
             actions={
-              <Link
-                to="/skills"
-                className="inline-flex min-h-11 items-center text-xs text-brand transition-colors hover:text-brand-hover lg:min-h-0"
-              >
+              <TextLink to="/skills" tone="brand">
                 All skills
-              </Link>
+              </TextLink>
             }
           >
             <CardTitle>Needs attention</CardTitle>
@@ -304,14 +303,7 @@ export default function DashboardPage() {
                       >
                         {row.skillName}
                       </Link>
-                      <span
-                        className={cn(
-                          'shrink-0 rounded-sm border px-1.5 py-0.5 text-2xs',
-                          MASTERY_BAND_BADGE_CLASSES[band],
-                        )}
-                      >
-                        {MASTERY_BAND_LABELS[band]}
-                      </span>
+                      <MasteryBadge band={band} className="shrink-0" />
                     </div>
                     <ProgressBar
                       value={row.masteryProbability}
@@ -333,12 +325,9 @@ export default function DashboardPage() {
         <Card>
           <CardHeader
             actions={
-              <Link
-                to="/coding-lab"
-                className="inline-flex min-h-11 items-center text-xs text-brand transition-colors hover:text-brand-hover lg:min-h-0"
-              >
+              <TextLink to="/coding-lab" tone="brand">
                 Open lab
-              </Link>
+              </TextLink>
             }
           >
             <CardTitle>Recent submissions</CardTitle>

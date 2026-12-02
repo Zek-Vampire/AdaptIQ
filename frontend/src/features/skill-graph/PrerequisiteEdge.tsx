@@ -1,7 +1,7 @@
 import { BaseEdge, getSmoothStepPath } from '@xyflow/react';
 import type { EdgeProps } from '@xyflow/react';
 
-import { chartColors } from '@/components/charts/chart-theme';
+import { graphColors } from './graph-theme';
 
 export interface PrerequisiteEdgeData extends Record<string, unknown> {
   relationshipType?: 'requires' | 'recommended_before';
@@ -46,7 +46,7 @@ export function PrerequisiteEdge({
       markerEnd={markerEnd}
       style={{
         ...style,
-        stroke: selected ? chartColors.brand : chartColors.lineStrong,
+        stroke: selected ? graphColors.edgeSelected : graphColors.edge,
         strokeWidth: selected ? 2 : 1.5,
         strokeDasharray: relationship === 'recommended_before' ? '5 4' : undefined,
       }}

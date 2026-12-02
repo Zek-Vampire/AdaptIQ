@@ -5,14 +5,15 @@ import { Link } from 'react-router-dom';
 import { DemoDataNotice } from '@/components/common/Feedback';
 import { Badge } from '@/components/ui/Badge';
 import { Button, buttonStyles } from '@/components/ui/Button';
-import { Card, CardContent } from '@/components/ui/Card';
+import { Card, CardContent, cardStyles } from '@/components/ui/Card';
 import { EmptyState, ErrorState, ProgressBar, SkeletonCard } from '@/components/ui/States';
 import { Input } from '@/components/ui/Input';
+import { MasteryBadge } from '@/components/ui/MasteryBadge';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Select } from '@/components/ui/Select';
 import { useDocumentTitle } from '@/hooks/use-document-title';
-import { masteryBand, MASTERY_BAND_LABELS, MASTERY_BAND_BADGE_CLASSES } from '@/lib/mastery';
-import { cn, formatPercent } from '@/lib/utils';
+import { masteryBand, MASTERY_BAND_LABELS } from '@/lib/mastery';
+import { formatPercent } from '@/lib/utils';
 import { toApiError } from '@/services';
 import { DIFFICULTY_LABELS } from '@/types/domain';
 import type { DifficultyLevel, MasteryBand } from '@/types/domain';
@@ -186,10 +187,7 @@ export default function SkillsPage() {
 
             return (
               <li key={skill.id}>
-                <Link
-                  to={`/skills/${skill.slug}`}
-                  className="group flex h-full flex-col rounded-lg border border-line bg-surface p-4 transition-colors duration-150 ease-standard hover:border-line-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-void"
-                >
+                <Link to={`/skills/${skill.slug}`} className={cardStyles('interactive', 'flex h-full flex-col p-4')}>
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <p className="text-2xs uppercase tracking-[0.08em] text-muted">{skill.category}</p>
@@ -206,14 +204,7 @@ export default function SkillsPage() {
 
                   <div className="mt-4 space-y-2">
                     <div className="flex items-center justify-between gap-3">
-                      <span
-                        className={cn(
-                          'rounded-sm border px-1.5 py-0.5 text-2xs',
-                          MASTERY_BAND_BADGE_CLASSES[band],
-                        )}
-                      >
-                        {MASTERY_BAND_LABELS[band]}
-                      </span>
+                      <MasteryBadge band={band} />
                       <span className="font-mono text-2xs text-muted">
                         {masteryRow ? formatPercent(masteryRow.masteryProbability) : '—'}
                       </span>

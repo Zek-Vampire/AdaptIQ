@@ -6,12 +6,13 @@ import { DemoDataNotice } from '@/components/common/Feedback';
 import { Badge } from '@/components/ui/Badge';
 import { Button, buttonStyles } from '@/components/ui/Button';
 import { Card, CardContent } from '@/components/ui/Card';
+import { MasteryBadge } from '@/components/ui/MasteryBadge';
 import { EmptyState, ErrorState, Skeleton, Spinner } from '@/components/ui/States';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Tabs } from '@/components/ui/Tabs';
 import { useDocumentTitle } from '@/hooks/use-document-title';
-import { masteryBand, MASTERY_BAND_BADGE_CLASSES, MASTERY_BAND_LABELS } from '@/lib/mastery';
-import { cn, formatPercent, formatRelativeTime } from '@/lib/utils';
+import { masteryBand } from '@/lib/mastery';
+import { formatPercent, formatRelativeTime } from '@/lib/utils';
 import { toApiError } from '@/services';
 import type { Recommendation, RecommendationReasonCode, RecommendationStatus } from '@/types/domain';
 import { RECOMMENDATION_REASON_LABELS } from '@/types/domain';
@@ -107,10 +108,9 @@ export default function RecommendationsPage() {
               </div>
 
               <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-muted">
-                <span
-                  className={cn('rounded-sm border px-1.5 py-0.5 text-2xs', MASTERY_BAND_BADGE_CLASSES[band])}
-                >
-                  Mastery: {MASTERY_BAND_LABELS[band]}
+                <span className="inline-flex items-center gap-1 text-2xs text-muted">
+                  Mastery:
+                  <MasteryBadge band={band} />
                 </span>
                 {hasEvidence && masteryRow ? (
                   <span className="font-mono text-2xs">{formatPercent(masteryRow.masteryProbability)}</span>

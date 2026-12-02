@@ -2,6 +2,7 @@ import { Component } from 'react';
 import type { ErrorInfo, ReactNode } from 'react';
 
 import { Button } from '@/components/ui/Button';
+import { Card } from '@/components/ui/Card';
 
 interface ErrorBoundaryProps {
   children: ReactNode;
@@ -34,7 +35,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
 
     return (
       <div className="flex min-h-dvh items-center justify-center bg-void px-4">
-        <div className="w-full max-w-md rounded-lg border border-line bg-surface p-6 shadow-raised">
+        <Card variant="elevated" className="w-full max-w-md p-6">
           <p className="text-2xs font-semibold uppercase tracking-[0.14em] text-danger-text">Interface error</p>
           <h1 className="mt-2 text-xl font-semibold text-ice">This screen could not be rendered</h1>
           <p className="mt-2 text-sm text-muted">
@@ -47,7 +48,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
               Try again
             </Button>
           </div>
-        </div>
+        </Card>
       </div>
     );
   }

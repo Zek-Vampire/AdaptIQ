@@ -3,6 +3,7 @@ import type { HTMLAttributes } from 'react';
 import { cn } from '@/lib/utils';
 
 export type BadgeVariant = 'brand' | 'neutral' | 'danger' | 'outline';
+export type BadgeSize = 'sm' | 'md';
 
 const variantClasses: Record<BadgeVariant, string> = {
   brand: 'border-brand-line bg-brand-soft text-brand',
@@ -11,8 +12,16 @@ const variantClasses: Record<BadgeVariant, string> = {
   outline: 'border-line bg-transparent text-muted',
 };
 
+const sizeClasses: Record<BadgeSize, string> = {
+  // `sm` is the chip used inside dense rows, graph panels and tables; `md` is
+  // the default beside headings. Both stay inside the 11–13px helper band.
+  sm: 'px-1.5 py-0.5 text-2xs',
+  md: 'px-2 py-0.5 text-xs',
+};
+
 export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
   variant?: BadgeVariant;
+  size?: BadgeSize;
   /** Adds a status dot; status is still written in the label. */
   dot?: boolean;
 }
@@ -23,12 +32,20 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
  * dependent). Wrap the badge in a span when it needs `hidden`/`block`:
  *   <span className="hidden sm:inline-flex"><Badge /></span>
  */
-export function Badge({ variant = 'neutral', dot = false, className, children, ...props }: BadgeProps) {
+export function Badge({
+  variant = 'neutral',
+  size = 'md',
+  dot = false,
+  className,
+  children,
+  ...props
+}: BadgeProps) {
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-sm border px-2 py-0.5 text-xs font-medium',
+        'inline-flex items-center gap-1.5 rounded-sm border font-medium',
         variantClasses[variant],
+        sizeClasses[size],
         className,
       )}
       {...props}

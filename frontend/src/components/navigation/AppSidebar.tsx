@@ -3,18 +3,21 @@ import { NavLink } from 'react-router-dom';
 import { Logo } from '@/components/common/Logo';
 import { cn } from '@/lib/utils';
 
-import { navGroups, secondaryNav } from './nav-items';
+import { navGroups, navLinkStateClasses, secondaryNav } from './nav-items';
 import type { NavItem } from './nav-items';
 
-function navLinkClasses(collapsedOnTablet: boolean) {
-  return ({ isActive }: { isActive: boolean }) =>
-    cn(
-      'group relative flex items-center gap-3 rounded-md px-2.5 py-2 text-sm font-medium transition-colors duration-150 ease-standard',
-      'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-void',
-      isActive ? 'bg-brand-soft text-ice' : 'text-muted hover:bg-surface-raised hover:text-ice',
-      collapsedOnTablet && 'lg:gap-3',
-    );
-}
+/*
+ * Rail link: a 44px minimum height so every navigation target meets the touch
+ * target policy at 768px, 1024px and desktop widths, without changing the
+ * 76px/256px sidebar widths. Only the height and padding live here; the
+ * active/hover treatment is shared with the mobile drawer through
+ * `navLinkStateClasses`.
+ */
+const railLinkClasses = ({ isActive }: { isActive: boolean }) =>
+  cn(
+    'group relative flex min-h-11 items-center gap-3 rounded-md px-2.5 py-2 text-sm font-medium',
+    navLinkStateClasses(isActive),
+  );
 
 /**
  * Application sidebar.
@@ -79,7 +82,7 @@ function SidebarLink({ item }: { item: NavItem }) {
       // explicit accessible name there; `title` alone is only a fallback.
       aria-label={item.label}
       title={item.label}
-      className={navLinkClasses(true)}
+      className={railLinkClasses}
     >
       {({ isActive }) => (
         <>

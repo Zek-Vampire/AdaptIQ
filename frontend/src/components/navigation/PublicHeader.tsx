@@ -13,7 +13,7 @@ const sectionLinks = [
 
 export function PublicHeader() {
   return (
-    <header className="sticky top-0 z-30 border-b border-line/80 bg-void/85 backdrop-blur-md">
+    <header className="sticky top-0 z-30 border-b border-line/80 bg-scrim-strong backdrop-blur-md">
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-3 px-4 md:px-6">
         <Link
           to="/"

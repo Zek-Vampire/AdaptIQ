@@ -14,6 +14,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { EmptyState, ErrorState } from '@/components/ui/States';
 import { ConfirmDialog } from '@/components/ui/Modal';
 import { PageHeader } from '@/components/ui/PageHeader';
+import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import { Select } from '@/components/ui/Select';
 import { useAuth } from '@/features/auth/AuthContext';
 import { useSkills } from '@/features/skills/useSkills';
@@ -43,6 +44,9 @@ interface Attempt {
 const MIN_PROBLEM_WIDTH = 300;
 const MAX_PROBLEM_WIDTH = 620;
 const MIN_WORKSPACE_WIDTH = 380;
+// Mirrors the `.coding-split` media query in styles/index.css: below this the
+// panes stack and the divider width is unused.
+const COLUMN_LAYOUT_QUERY = '(min-width: 68.75rem)';
 
 export default function CodingLabPage() {
   useDocumentTitle('Coding Lab');
@@ -221,6 +225,30 @@ export default function CodingLabPage() {
     // re-bind the listeners on every render.
   }, [dragging]);
 
+  // Once the column layout appears, keep the divider inside the space the
+  // container actually has; a window narrowed onto the breakpoint must not
+  // leave the editor below MIN_WORKSPACE_WIDTH.
+  useEffect(() => {
+    const columnLayout = window.matchMedia(COLUMN_LAYOUT_QUERY);
+
+    const clampToContainer = () => {
+      // The split only exists once a question has loaded.
+      if (!columnLayout.matches || !splitRef.current) return;
+      setProblemWidth((width) => clampProblemWidth(width));
+    };
+
+    clampToContainer();
+    window.addEventListener('resize', clampToContainer);
+    columnLayout.addEventListener('change', clampToContainer);
+
+    return () => {
+      window.removeEventListener('resize', clampToContainer);
+      columnLayout.removeEventListener('change', clampToContainer);
+    };
+    // clampProblemWidth reads the live container width; re-binding on every
+    // render would be wasteful. The question id re-runs it once the split exists.
+  }, [questionId]);
+
   const onHandleKeyDown = (event: ReactKeyboardEvent<HTMLButtonElement>) => {
     if (event.key === 'ArrowLeft') {
       event.preventDefault();
@@ -277,34 +305,19 @@ export default function CodingLabPage() {
 
       {question ? (
         <>
-          {/* Mobile/tablet pane switcher. 44px targets; both panes stay mounted
-              so editor state survives switching. */}
-          <div
-            role="group"
-            aria-label="Coding lab panes"
-            className="flex gap-1 rounded-md border border-line bg-surface p-1 lg:hidden"
-          >
-            {(
-              [
-                { id: 'problem', label: 'Problem' },
-                { id: 'code', label: 'Code & results' },
-              ] as Array<{ id: MobilePane; label: string }>
-            ).map((pane) => (
-              <button
-                key={pane.id}
-                type="button"
-                aria-pressed={mobilePane === pane.id}
-                onClick={() => setMobilePane(pane.id)}
-                className={cn(
-                  'flex min-h-11 flex-1 items-center justify-center rounded-sm px-3 text-sm font-medium transition-colors duration-150',
-                  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-void',
-                  mobilePane === pane.id ? 'bg-surface-raised text-ice' : 'text-muted hover:text-ice',
-                )}
-              >
-                {pane.label}
-              </button>
-            ))}
-          </div>
+          {/* Pane switcher below 1100px, where the split would squeeze the
+              editor. 44px targets; both panes stay mounted so editor state
+              survives switching. */}
+          <SegmentedControl
+            label="Coding lab panes"
+            value={mobilePane}
+            onChange={(id) => setMobilePane(id as MobilePane)}
+            items={[
+              { id: 'problem', label: 'Problem' },
+              { id: 'code', label: 'Code & results' },
+            ]}
+            className="w-full min-[1100px]:hidden"
+          />
 
           <div
             ref={splitRef}
@@ -316,7 +329,7 @@ export default function CodingLabPage() {
               questions={questions.data?.items ?? []}
               skills={skills.data ?? []}
               onQuestionChange={handleQuestionChange}
-              className={cn(mobilePane === 'problem' ? 'block' : 'hidden', 'lg:block')}
+              className={cn(mobilePane === 'problem' ? 'block' : 'hidden', 'min-[1100px]:block')}
             />
 
             <button
@@ -331,7 +344,7 @@ export default function CodingLabPage() {
               onPointerDown={startDrag}
               onKeyDown={onHandleKeyDown}
               className={cn(
-                'group relative hidden cursor-col-resize touch-none items-center justify-center rounded-sm lg:flex',
+                'group relative hidden cursor-col-resize touch-none items-center justify-center rounded-sm min-[1100px]:flex',
                 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-void',
                 dragging && 'bg-brand-soft',
               )}
@@ -348,7 +361,7 @@ export default function CodingLabPage() {
               </span>
             </button>
 
-            <div className={cn('min-w-0 space-y-4', mobilePane === 'code' ? 'block' : 'hidden', 'lg:block')}>
+            <div className={cn('min-w-0 space-y-4', mobilePane === 'code' ? 'block' : 'hidden', 'min-[1100px]:block')}>
               <Card className="overflow-hidden">
                 <CardHeader
                   actions={

@@ -15,22 +15,17 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode, RefObject } from 'react';
 import { Link } from 'react-router-dom';
 
-import { chartColors } from '@/components/charts/chart-theme';
 import { DemoDataNotice } from '@/components/common/Feedback';
 import { Badge } from '@/components/ui/Badge';
 import { buttonStyles, IconButton } from '@/components/ui/Button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
 import { ErrorState, LoadingPanel } from '@/components/ui/States';
 import { Input } from '@/components/ui/Input';
+import { MasteryBadge } from '@/components/ui/MasteryBadge';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Select } from '@/components/ui/Select';
 import { useDocumentTitle } from '@/hooks/use-document-title';
-import {
-  confidenceLabel,
-  masteryBand,
-  MASTERY_BAND_BADGE_CLASSES,
-  MASTERY_BAND_LABELS,
-} from '@/lib/mastery';
+import { confidenceLabel, masteryBand, MASTERY_BAND_LABELS } from '@/lib/mastery';
 import { cn, formatPercent } from '@/lib/utils';
 import { toApiError } from '@/services';
 import type { MasteryBand, SkillGraph, SkillMastery } from '@/types/domain';
@@ -38,6 +33,7 @@ import { DIFFICULTY_LABELS } from '@/types/domain';
 
 import { useMastery, useSkillGraph, useSkills } from '../skills/useSkills';
 
+import { graphColors } from './graph-theme';
 import { PrerequisiteEdge } from './PrerequisiteEdge';
 import { SkillGraphNode } from './SkillGraphNode';
 import type { SkillNodeData } from './SkillGraphNode';
@@ -178,8 +174,8 @@ function buildEdges(graph: SkillGraph, matchedIds: Set<string> | null): Edge[] {
       target: edge.target,
       type: 'prerequisite',
       data: { relationshipType: edge.relationshipType },
-      style: { stroke: chartColors.lineStrong, strokeWidth: 1.5, opacity: dimmed ? 0.2 : 1 },
-      markerEnd: { type: MarkerType.ArrowClosed, color: chartColors.lineStrong, width: 14, height: 14 },
+      style: { stroke: graphColors.edge, strokeWidth: 1.5, opacity: dimmed ? 0.2 : 1 },
+      markerEnd: { type: MarkerType.ArrowClosed, color: graphColors.edge, width: 14, height: 14 },
     };
   });
 }
@@ -307,13 +303,6 @@ function AutoFitView({ containerRef, datasetKey, nodeCount }: AutoFitViewProps) 
 
   return null;
 }
-
-const MINIMAP_NODE_COLORS: Record<MasteryBand, string> = {
-  mastered: '#168BFF',
-  developing: '#3D9FFF',
-  weak: '#F02D3A',
-  not_started: '#313D4E',
-};
 
 function GraphToolButton({
   label,
@@ -452,7 +441,7 @@ function GraphCanvas({ nodes, edges, datasetKey, selectedId, matchIds, onSelect,
           onPaneClick={onClearSelection}
           className="[&_.react-flow__attribution]:bg-transparent [&_.react-flow__attribution]:text-muted-dim"
         >
-          <Background color="#222B38" gap={26} size={1} />
+          <Background color={graphColors.canvas} gap={26} size={1} />
           <Controls showInteractive={false} />
           <GraphTools nodes={nodes} selectedId={selectedId} matchIds={matchIds} />
           <MiniMap
@@ -460,8 +449,10 @@ function GraphCanvas({ nodes, edges, datasetKey, selectedId, matchIds, onSelect,
             pannable
             zoomable
             className="!hidden !rounded-md !border !border-line !bg-surface-sunken md:!block"
-            maskColor="rgba(8, 11, 16, 0.72)"
-            nodeColor={(node) => MINIMAP_NODE_COLORS[(node.data as SkillNodeData).band] ?? '#313D4E'}
+            maskColor={graphColors.minimapMask}
+            nodeColor={(node) =>
+              graphColors.minimapNode[(node.data as SkillNodeData).band] ?? graphColors.minimapNode.not_started
+            }
             nodeStrokeWidth={0}
             nodeBorderRadius={2}
           />
@@ -713,14 +704,7 @@ export default function SkillGraphPage() {
               actions={
                 selectedGraphNode ? (
                   <div className="flex items-center gap-1">
-                    <span
-                      className={cn(
-                        'rounded-sm border px-2 py-0.5 text-2xs',
-                        MASTERY_BAND_BADGE_CLASSES[selectedBand],
-                      )}
-                    >
-                      {MASTERY_BAND_LABELS[selectedBand]}
-                    </span>
+                    <MasteryBadge band={selectedBand} className="px-2" />
                     <IconButton label="Close skill details" size="sm" onClick={() => setSelectedId(null)}>
                       <X aria-hidden="true" className="size-3.5" />
                     </IconButton>

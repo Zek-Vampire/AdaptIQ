@@ -1,9 +1,10 @@
 import { useQuery } from '@tanstack/react-query';
-import { Check, Code2, KeyRound, LogOut, Sparkles } from 'lucide-react';
+import { Code2, KeyRound, LogOut, Sparkles } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
+import { SuccessNotice } from '@/components/common/Feedback';
 import { Badge } from '@/components/ui/Badge';
 import { Button, buttonStyles } from '@/components/ui/Button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/Card';
@@ -119,13 +120,7 @@ export default function SettingsPage() {
 
       <div aria-live="polite">
         {savedMessage ? (
-          <p
-            role="status"
-            className="flex items-center gap-2 rounded-md border border-brand-line/60 bg-brand-soft px-3 py-2.5 text-sm text-ice"
-          >
-            <Check aria-hidden="true" className="size-4 text-brand" />
-            {savedMessage}
-          </p>
+          <SuccessNotice>{savedMessage}</SuccessNotice>
         ) : null}
       </div>
 
@@ -205,7 +200,7 @@ export default function SettingsPage() {
               />
 
               {analytics.data ? (
-                <div className="rounded-md border border-line bg-surface-sunken px-3 py-3">
+                <Card variant="inset" className="px-3 py-3">
                   <ProgressBar
                     label="Weekly mastery target (reported by analytics)"
                     value={analytics.data.masteryGoal}
@@ -214,7 +209,7 @@ export default function SettingsPage() {
                     Read-only: the target comes from the analytics summary and no endpoint currently accepts a new
                     value. A weekly-target field is required in the profile or settings API before it can be edited.
                   </p>
-                </div>
+                </Card>
               ) : null}
 
               {learningError ? (
@@ -349,7 +344,7 @@ export default function SettingsPage() {
             <CardDescription>Password and deletion controls require backend support.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            <div className="flex gap-3 rounded-md border border-line bg-surface-sunken px-3 py-3">
+            <Card variant="inset" className="flex gap-3 px-3 py-3">
               <KeyRound aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-muted" />
               <div>
                 <p className="text-sm font-medium text-ice">Change password</p>
@@ -359,7 +354,7 @@ export default function SettingsPage() {
                   change credentials.
                 </p>
               </div>
-            </div>
+            </Card>
 
             <div>
               <Button variant="danger" disabled>

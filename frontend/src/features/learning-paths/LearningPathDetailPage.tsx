@@ -7,6 +7,7 @@ import { buttonStyles } from '@/components/ui/Button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/Card';
 import { EmptyState, ErrorState, LoadingPanel, ProgressBar } from '@/components/ui/States';
 import { PageHeader } from '@/components/ui/PageHeader';
+import { TextLink } from '@/components/ui/TextLink';
 import { useDocumentTitle } from '@/hooks/use-document-title';
 import {
   formatEstimatedHours,
@@ -90,13 +91,13 @@ export default function LearningPathDetailPage() {
   return (
     <div className="space-y-5">
       <div>
-        <Link
+        <TextLink
           to="/learning-paths"
-          className="inline-flex items-center gap-1.5 text-xs text-muted transition-colors hover:text-ice"
+          tone="muted"
+          leadingIcon={<ArrowLeft aria-hidden="true" className="size-3.5" />}
         >
-          <ArrowLeft aria-hidden="true" className="size-3.5" />
           All learning paths
-        </Link>
+        </TextLink>
       </div>
 
       <PageHeader

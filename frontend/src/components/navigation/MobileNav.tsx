@@ -3,11 +3,11 @@ import { useEffect, useRef } from 'react';
 import { NavLink } from 'react-router-dom';
 
 import { Logo } from '@/components/common/Logo';
-import { buttonStyles } from '@/components/ui/Button';
+import { buttonStyles, IconButton } from '@/components/ui/Button';
 import { useFocusTrap } from '@/hooks/use-focus-trap';
 import { cn } from '@/lib/utils';
 
-import { navGroups, secondaryNav } from './nav-items';
+import { navGroups, navLinkStateClasses, secondaryNav } from './nav-items';
 
 export interface MobileNavProps {
   open: boolean;
@@ -15,6 +15,14 @@ export interface MobileNavProps {
   onSignOut: () => void;
   userLabel: string;
 }
+
+/*
+ * Drawer link: `.tap-target` keeps the 44px minimum height. The drawer only
+ * renders below `md`, so releasing the minimum from `lg` changes nothing here,
+ * and the active/hover treatment is shared with the desktop rail.
+ */
+const drawerLinkClasses = ({ isActive }: { isActive: boolean }) =>
+  cn('flex tap-target items-center gap-3 rounded-md px-3 text-sm font-medium', navLinkStateClasses(isActive));
 
 /**
  * Slide-over navigation for screens below `md`.
@@ -43,11 +51,7 @@ export function MobileNav({ open, onClose, onSignOut, userLabel }: MobileNavProp
 
   return (
     <div className="fixed inset-0 z-50 md:hidden">
-      <div
-        className="absolute inset-0 bg-void/80 backdrop-blur-[2px]"
-        role="presentation"
-        onClick={onClose}
-      />
+      <div className="absolute inset-0 bg-scrim backdrop-blur-[2px]" role="presentation" onClick={onClose} />
       <div
         ref={panelRef}
         role="dialog"
@@ -58,9 +62,9 @@ export function MobileNav({ open, onClose, onSignOut, userLabel }: MobileNavProp
       >
         <div className="flex h-16 shrink-0 items-center justify-between border-b border-line px-4">
           <Logo size="sm" />
-          <button type="button" onClick={onClose} aria-label="Close navigation" className={buttonStyles('ghost', 'sm', '!px-0 size-11')}>
+          <IconButton label="Close navigation" size="sm" onClick={onClose}>
             <X aria-hidden="true" className="size-4" />
-          </button>
+          </IconButton>
         </div>
 
         <nav className="scrollbar-slim flex-1 overflow-y-auto px-3 py-4">
@@ -78,12 +82,7 @@ export function MobileNav({ open, onClose, onSignOut, userLabel }: MobileNavProp
                         to={item.to}
                         end={item.end}
                         onClick={onClose}
-                        className={({ isActive }) =>
-                          cn(
-                            'flex min-h-11 items-center gap-3 rounded-md px-3 text-sm font-medium transition-colors duration-150',
-                            isActive ? 'bg-brand-soft text-ice' : 'text-muted hover:bg-surface-raised hover:text-ice',
-                          )
-                        }
+                        className={drawerLinkClasses}
                       >
                         {({ isActive }) => (
                           <>
@@ -105,16 +104,7 @@ export function MobileNav({ open, onClose, onSignOut, userLabel }: MobileNavProp
                 const Icon = item.icon;
                 return (
                   <li key={item.to}>
-                    <NavLink
-                      to={item.to}
-                      onClick={onClose}
-                      className={({ isActive }) =>
-                        cn(
-                          'flex min-h-11 items-center gap-3 rounded-md px-3 text-sm font-medium transition-colors duration-150',
-                          isActive ? 'bg-brand-soft text-ice' : 'text-muted hover:bg-surface-raised hover:text-ice',
-                        )
-                      }
-                    >
+                    <NavLink to={item.to} onClick={onClose} className={drawerLinkClasses}>
                       <Icon aria-hidden="true" className="size-[18px]" />
                       <span className="truncate">{item.label}</span>
                     </NavLink>

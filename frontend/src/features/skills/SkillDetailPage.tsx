@@ -7,17 +7,13 @@ import { Badge } from '@/components/ui/Badge';
 import { buttonStyles } from '@/components/ui/Button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/Card';
 import { EmptyState, ErrorState, LoadingPanel, ProgressBar } from '@/components/ui/States';
+import { MasteryBadge } from '@/components/ui/MasteryBadge';
 import { PageHeader } from '@/components/ui/PageHeader';
+import { TextLink } from '@/components/ui/TextLink';
 import { useDocumentTitle } from '@/hooks/use-document-title';
-import {
-  confidenceLabel,
-  masteryBand,
-  masteryCaveat,
-  MASTERY_BAND_BADGE_CLASSES,
-  MASTERY_BAND_LABELS,
-} from '@/lib/mastery';
+import { confidenceLabel, masteryBand, masteryCaveat } from '@/lib/mastery';
 import { queryKeys } from '@/lib/query-keys';
-import { cn, formatPercent, formatRelativeTime } from '@/lib/utils';
+import { formatPercent, formatRelativeTime } from '@/lib/utils';
 import { api, toApiError } from '@/services';
 import { DIFFICULTY_LABELS } from '@/types/domain';
 
@@ -69,13 +65,13 @@ export default function SkillDetailPage() {
   return (
     <div className="space-y-5">
       <div>
-        <Link
+        <TextLink
           to="/skills"
-          className="inline-flex items-center gap-1.5 text-xs text-muted transition-colors hover:text-ice"
+          tone="muted"
+          leadingIcon={<ArrowLeft aria-hidden="true" className="size-3.5" />}
         >
-          <ArrowLeft aria-hidden="true" className="size-3.5" />
           Skill catalogue
-        </Link>
+        </TextLink>
       </div>
 
       <PageHeader
@@ -97,9 +93,7 @@ export default function SkillDetailPage() {
         <Card>
           <CardHeader
             actions={
-              <span className={cn('rounded-sm border px-2 py-0.5 text-xs', MASTERY_BAND_BADGE_CLASSES[band])}>
-                {MASTERY_BAND_LABELS[band]}
-              </span>
+              <MasteryBadge band={band} size="md" />
             }
           >
             <CardTitle>Mastery estimate</CardTitle>
@@ -220,12 +214,7 @@ export default function SkillDetailPage() {
       <Card>
         <CardHeader
           actions={
-            <Link
-              to={`/coding-lab?skill=${encodeURIComponent(current.id)}`}
-              className="text-xs text-brand transition-colors hover:text-brand-hover"
-            >
-              Open Coding Lab
-            </Link>
+            <TextLink to={`/coding-lab?skill=${encodeURIComponent(current.id)}`}>Open Coding Lab</TextLink>
           }
         >
           <CardTitle>Practice for this skill</CardTitle>

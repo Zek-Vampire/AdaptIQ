@@ -16,11 +16,18 @@ export const MASTERY_BAND_LABELS: Record<MasteryBand, string> = {
   not_started: 'Not started',
 };
 
-export const MASTERY_BAND_BADGE_CLASSES: Record<MasteryBand, string> = {
-  mastered: 'border-brand-line bg-brand-soft text-brand',
-  developing: 'border-line-strong bg-surface-raised text-ice',
-  weak: 'border-danger-line bg-danger-soft text-danger-text',
-  not_started: 'border-line bg-surface text-muted',
+/**
+ * Badge variant per band.
+ *
+ * Kept beside the labels so a band has one visual mapping for the whole
+ * product. `MasteryBadge` reads this map instead of each screen choosing its
+ * own colours, and a band is always announced with its written label as well.
+ */
+export const MASTERY_BAND_VARIANTS: Record<MasteryBand, 'brand' | 'neutral' | 'danger' | 'outline'> = {
+  mastered: 'brand',
+  developing: 'neutral',
+  weak: 'danger',
+  not_started: 'outline',
 };
 
 export const MASTERY_BAND_BAR_CLASSES: Record<MasteryBand, string> = {

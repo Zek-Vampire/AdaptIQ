@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 import { DemoDataNotice } from '@/components/common/Feedback';
 import { Badge } from '@/components/ui/Badge';
 import { Button, buttonStyles } from '@/components/ui/Button';
-import { Card, CardContent } from '@/components/ui/Card';
+import { Card, CardContent, cardStyles } from '@/components/ui/Card';
 import { EmptyState, ErrorState, ProgressBar, SkeletonCard } from '@/components/ui/States';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Select } from '@/components/ui/Select';
@@ -136,7 +136,7 @@ export default function LearningPathsPage() {
               <li key={path.id}>
                 <Link
                   to={`/learning-paths/${path.id}`}
-                  className="group flex h-full flex-col rounded-lg border border-line bg-surface transition-colors duration-150 hover:border-line-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-void"
+                  className={cardStyles('interactive', 'flex h-full flex-col')}
                 >
                   <div className="flex items-start justify-between gap-3 border-b border-line/70 px-4 py-3.5">
                     <span className="flex size-8 items-center justify-center rounded-md border border-brand-line bg-brand-soft text-brand">

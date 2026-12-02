@@ -36,7 +36,7 @@ import { useMastery, useSkillGraph, useSkills } from '../skills/useSkills';
 import { graphColors } from './graph-theme';
 import { PrerequisiteEdge } from './PrerequisiteEdge';
 import { SkillGraphNode } from './SkillGraphNode';
-import type { SkillNodeData } from './SkillGraphNode';
+import type { SkillNodeData, SkillNodeEmphasis } from './SkillGraphNode';
 
 // Node and edge type registries. New relationship types are added here.
 const nodeTypes = { skill: SkillGraphNode };
@@ -110,6 +110,7 @@ function buildNodes(
   masteryBySkill: Map<string, MasteryRow>,
   matchedIds: Set<string> | null,
   selectedId: string | null,
+  relatedIds: Set<string> | null,
 ): FlowNode[] {
   const depth = computeDepth(graph);
   const columns = new Map<number, string[]>();
@@ -133,12 +134,33 @@ function buildNodes(
       const masteryRow = masteryBySkill.get(id);
       const band: MasteryBand = masteryRow ? masteryBand(masteryRow) : 'not_started';
 
+      // Visual hierarchy for the current selection: the selected node leads,
+      // its direct prerequisites/dependents stay readable, and everything else
+      // recedes without disappearing.
+      const emphasis: SkillNodeEmphasis =
+        id === selectedId
+          ? 'selected'
+          : relatedIds?.has(id)
+            ? 'related'
+            : relatedIds
+              ? 'faded'
+              : 'normal';
+
+      const relationLabel =
+        emphasis === 'related'
+          ? ', connected to the selected concept'
+          : emphasis === 'faded'
+            ? ', not connected to the selected concept'
+            : '';
+
       nodes.push({
         id,
         type: 'skill',
         // The node array is controlled, so React Flow cannot keep its own
         // selection state: mark the selected node explicitly instead.
         selected: id === selectedId,
+        // The selected card must not be covered by a neighbour it overlaps.
+        zIndex: id === selectedId ? 10 : undefined,
         position: {
           x: column * (NODE_WIDTH + COLUMN_GAP),
           y: index * (NODE_HEIGHT + ROW_GAP) - offset,
@@ -147,7 +169,7 @@ function buildNodes(
         // screen-reader user hears the concept and its state, not a UUID.
         ariaLabel: `${graphNode.name} — ${MASTERY_BAND_LABELS[band]}${
           masteryRow && masteryRow.evidenceCount > 0 ? `, ${formatPercent(masteryRow.masteryProbability)} mastery` : ''
-        }`,
+        }${relationLabel}`,
         data: {
           slug: graphNode.slug,
           name: graphNode.name,
@@ -156,6 +178,7 @@ function buildNodes(
           mastery: masteryRow?.masteryProbability ?? 0,
           dimmed: matchedIds !== null && !matchedIds.has(id),
           matched: matchedIds?.has(id) ?? false,
+          emphasis,
         },
       });
     });
@@ -164,18 +187,34 @@ function buildNodes(
   return nodes;
 }
 
-function buildEdges(graph: SkillGraph, matchedIds: Set<string> | null): Edge[] {
+function buildEdges(graph: SkillGraph, matchedIds: Set<string> | null, selectedId: string | null): Edge[] {
   return graph.edges.map((edge) => {
-    const dimmed = matchedIds !== null && !matchedIds.has(edge.source) && !matchedIds.has(edge.target);
+    // Edges touching the selected node explain why it is connected; every other
+    // edge steps back so the local structure stays legible at full-graph fit.
+    const related = selectedId !== null && (edge.source === selectedId || edge.target === selectedId);
+    const fadedBySelection = selectedId !== null && !related;
+    const dimmedBySearch = matchedIds !== null && !matchedIds.has(edge.source) && !matchedIds.has(edge.target);
 
     return {
       id: edge.id,
       source: edge.source,
       target: edge.target,
       type: 'prerequisite',
-      data: { relationshipType: edge.relationshipType },
-      style: { stroke: graphColors.edge, strokeWidth: 1.5, opacity: dimmed ? 0.2 : 1 },
-      markerEnd: { type: MarkerType.ArrowClosed, color: graphColors.edge, width: 14, height: 14 },
+      data: {
+        relationshipType: edge.relationshipType,
+        emphasis: related ? 'related' : fadedBySelection ? 'faded' : 'normal',
+      },
+      style: {
+        stroke: related ? graphColors.edgeSelected : graphColors.edge,
+        strokeWidth: related ? 2.5 : 1.5,
+        opacity: fadedBySelection ? 0.15 : dimmedBySearch ? 0.2 : 1,
+      },
+      markerEnd: {
+        type: MarkerType.ArrowClosed,
+        color: related ? graphColors.edgeSelected : graphColors.edge,
+        width: 14,
+        height: 14,
+      },
     };
   });
 }
@@ -347,10 +386,13 @@ function GraphTools({
   nodes,
   selectedId,
   matchIds,
+  inspected,
 }: {
   nodes: FlowNode[];
   selectedId: string | null;
   matchIds: string[];
+  /** Node under the pointer, keyboard focus, or selection — named at full size. */
+  inspected: FlowNode | null;
 }) {
   const { fitView, setCenter } = useReactFlow();
 
@@ -375,31 +417,45 @@ function GraphTools({
 
   return (
     <Panel position="top-left" className="!m-2.5">
-      <div
-        role="group"
-        aria-label="Graph view controls"
-        className="flex flex-wrap gap-0.5 rounded-md border border-line bg-surface/95 p-1 backdrop-blur"
-      >
-        <GraphToolButton
-          label="Fit graph"
-          title="Fit the whole graph in view"
-          onClick={fitWholeGraph}
-          icon={<Maximize2 aria-hidden="true" className="size-3.5" />}
-        />
-        <GraphToolButton
-          label="Focus node"
-          title="Zoom to the selected concept at reading size"
-          disabled={!selectedId}
-          onClick={focusSelected}
-          icon={<Crosshair aria-hidden="true" className="size-3.5" />}
-        />
-        <GraphToolButton
-          label={matchIds.length > 0 ? `Matches (${matchIds.length})` : 'Matches'}
-          title="Frame only the skills matching the current search"
-          disabled={matchIds.length === 0}
-          onClick={focusMatches}
-          icon={<Search aria-hidden="true" className="size-3.5" />}
-        />
+      <div className="flex w-max max-w-[min(18rem,calc(100vw-5rem))] flex-col rounded-md border border-line bg-surface/95 p-1 backdrop-blur">
+        <div role="group" aria-label="Graph view controls" className="flex flex-wrap gap-0.5">
+          <GraphToolButton
+            label="Fit graph"
+            title="Fit the whole graph in view"
+            onClick={fitWholeGraph}
+            icon={<Maximize2 aria-hidden="true" className="size-3.5" />}
+          />
+          <GraphToolButton
+            label="Focus node"
+            title="Zoom to the selected concept at reading size"
+            disabled={!selectedId}
+            onClick={focusSelected}
+            icon={<Crosshair aria-hidden="true" className="size-3.5" />}
+          />
+          <GraphToolButton
+            label={matchIds.length > 0 ? `Matches (${matchIds.length})` : 'Matches'}
+            title="Frame only the skills matching the current search"
+            disabled={matchIds.length === 0}
+            onClick={focusMatches}
+            icon={<Search aria-hidden="true" className="size-3.5" />}
+          />
+        </div>
+
+        {/*
+          The fitted graph scales node cards down with the canvas, so their own
+          text is unreadable at overview size. This label is outside the zoom
+          transform, which keeps the hovered, focused or selected concept
+          readable at every viewport without changing node size or the camera.
+        */}
+        {inspected ? (
+          <div className="mt-1 border-t border-line/70 px-2 pb-0.5 pt-1.5">
+            <p className="truncate text-sm font-semibold text-ice">{inspected.data.name}</p>
+            <p className="text-2xs text-muted">
+              {MASTERY_BAND_LABELS[inspected.data.band]}
+              {inspected.id === selectedId ? ' · selected' : ' · click to select'}
+            </p>
+          </div>
+        ) : null}
       </div>
     </Panel>
   );
@@ -417,6 +473,16 @@ interface GraphCanvasProps {
 
 function GraphCanvas({ nodes, edges, datasetKey, selectedId, matchIds, onSelect, onClearSelection }: GraphCanvasProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [focusedId, setFocusedId] = useState<string | null>(null);
+
+  // Hover and keyboard focus both name a node at readable size; the selection
+  // is the fallback so a tapped node stays identified on touch screens.
+  const inspectedId = hoveredId ?? focusedId ?? selectedId;
+  const inspected = inspectedId ? (nodes.find((node) => node.id === inspectedId) ?? null) : null;
+
+  const nodeIdFor = (target: EventTarget | null): string | null =>
+    target instanceof HTMLElement ? (target.closest('.react-flow__node')?.getAttribute('data-id') ?? null) : null;
 
   return (
     <ReactFlowProvider>
@@ -425,6 +491,11 @@ function GraphCanvas({ nodes, edges, datasetKey, selectedId, matchIds, onSelect,
         role="group"
         aria-label="Skill graph canvas. Pan with a drag or the arrow keys; zoom with the controls."
         className="relative h-[62dvh] min-h-[440px] w-full bg-void lg:h-[70dvh] lg:min-h-[540px]"
+        onFocus={(event) => setFocusedId(nodeIdFor(event.target))}
+        onBlur={(event) => {
+          const id = nodeIdFor(event.target);
+          if (id) setFocusedId((current) => (current === id ? null : current));
+        }}
       >
         <ReactFlow
           nodes={nodes}
@@ -438,12 +509,17 @@ function GraphCanvas({ nodes, edges, datasetKey, selectedId, matchIds, onSelect,
           nodesConnectable={false}
           elementsSelectable
           onNodeClick={(_event, node) => onSelect(node.id)}
-          onPaneClick={onClearSelection}
+          onNodeMouseEnter={(_event, node) => setHoveredId(node.id)}
+          onNodeMouseLeave={() => setHoveredId(null)}
+          onPaneClick={() => {
+            setHoveredId(null);
+            onClearSelection();
+          }}
           className="[&_.react-flow__attribution]:bg-transparent [&_.react-flow__attribution]:text-muted-dim"
         >
           <Background color={graphColors.canvas} gap={26} size={1} />
           <Controls showInteractive={false} />
-          <GraphTools nodes={nodes} selectedId={selectedId} matchIds={matchIds} />
+          <GraphTools nodes={nodes} selectedId={selectedId} matchIds={matchIds} inspected={inspected} />
           <MiniMap
             ariaLabel="Skill graph overview map"
             pannable
@@ -532,12 +608,26 @@ export default function SkillGraphPage() {
   }, [filteredGraph, needle]);
   const matchedIds = needle === '' ? null : new Set(matchedNodes.map((node) => node.id));
 
+  /** Direct prerequisites and dependents of the selected node (one hop). */
+  const relatedIds = useMemo(() => {
+    if (!graph.data || !selectedId) return null;
+    const ids = new Set<string>();
+    for (const edge of graph.data.edges) {
+      if (edge.source === selectedId) ids.add(edge.target);
+      else if (edge.target === selectedId) ids.add(edge.source);
+    }
+    return ids;
+  }, [graph.data, selectedId]);
+
   const nodes = useMemo(
-    () => (filteredGraph ? buildNodes(filteredGraph, masteryBySkill, matchedIds, selectedId) : []),
+    () => (filteredGraph ? buildNodes(filteredGraph, masteryBySkill, matchedIds, selectedId, relatedIds) : []),
     // matchedIds is rebuilt from the same inputs as matchedNodes.
-    [filteredGraph, masteryBySkill, needle, matchedNodes, selectedId],
+    [filteredGraph, masteryBySkill, needle, matchedNodes, selectedId, relatedIds],
   );
-  const edges = useMemo(() => (filteredGraph ? buildEdges(filteredGraph, matchedIds) : []), [filteredGraph, needle, matchedNodes]);
+  const edges = useMemo(
+    () => (filteredGraph ? buildEdges(filteredGraph, matchedIds, selectedId) : []),
+    [filteredGraph, needle, matchedNodes, selectedId],
+  );
 
   const selectedGraphNode = graph.data?.nodes.find((node) => node.id === selectedId) ?? null;
   const selectedSkill = selectedId ? (skills.data ?? []).find((skill) => skill.id === selectedId) : undefined;

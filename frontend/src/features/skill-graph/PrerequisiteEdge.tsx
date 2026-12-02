@@ -5,6 +5,8 @@ import { graphColors } from './graph-theme';
 
 export interface PrerequisiteEdgeData extends Record<string, unknown> {
   relationshipType?: 'requires' | 'recommended_before';
+  /** `related` marks an edge touching the selected node. */
+  emphasis?: 'related' | 'faded' | 'normal';
 }
 
 /**
@@ -38,6 +40,7 @@ export function PrerequisiteEdge({
   });
 
   const relationship = (data as PrerequisiteEdgeData | undefined)?.relationshipType ?? 'requires';
+  const related = (data as PrerequisiteEdgeData | undefined)?.emphasis === 'related';
 
   return (
     <BaseEdge
@@ -46,8 +49,8 @@ export function PrerequisiteEdge({
       markerEnd={markerEnd}
       style={{
         ...style,
-        stroke: selected ? graphColors.edgeSelected : graphColors.edge,
-        strokeWidth: selected ? 2 : 1.5,
+        stroke: selected || related ? graphColors.edgeSelected : graphColors.edge,
+        strokeWidth: selected || related ? 2.5 : 1.5,
         strokeDasharray: relationship === 'recommended_before' ? '5 4' : undefined,
       }}
     />

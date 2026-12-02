@@ -1,0 +1,30 @@
+name: Trigger profile stats refresh
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  trigger-profile-refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch refresh event to profile repository
+        env:
+          PROFILE_STATS_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN }}
+        run: |
+          if [ -z "$PROFILE_STATS_TOKEN" ]; then
+            echo "::error::Missing PROFILE_STATS_TOKEN secret. Add a fine-grained token with Contents: read and write access to Zek-Vampire/Zek-Vampire."
+            exit 1
+          fi
+
+          curl --fail-with-body --silent --show-error \
+            --request POST \
+            --url https://api.github.com/repos/Zek-Vampire/Zek-Vampire/dispatches \
+            --header "Accept: application/vnd.github+json" \
+            --header "Authorization: Bearer $PROFILE_STATS_TOKEN" \
+            --header "X-GitHub-Api-Version: 2022-11-28" \
+            --data '{"event_type":"refresh-profile-stats","client_payload":{"source":"AdaptIQ"}}'
+
+          echo "Successfully requested a profile statistics refresh."

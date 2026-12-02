@@ -337,8 +337,3 @@ docker-compose.override.yml
 execution/tmp/
 execution/work/
 *.sandbox
-
-# ---------------------------------------------------------------------
-# Local tooling state
-# ---------------------------------------------------------------------
-.freebuff/

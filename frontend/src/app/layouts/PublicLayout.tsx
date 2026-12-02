@@ -1,4 +1,5 @@
 import { Suspense } from 'react';
+import type { ReactNode } from 'react';
 import { Link, Outlet } from 'react-router-dom';
 
 import { Logo } from '@/components/common/Logo';
@@ -36,16 +37,19 @@ const footerGroups = [
   },
 ];
 
-export function PublicLayout() {
+export interface PublicLayoutProps {
+  /** Rendered instead of the route's `<Outlet />` (used by the not-found shell). */
+  children?: ReactNode;
+}
+
+export function PublicLayout({ children }: PublicLayoutProps = {}) {
   return (
     <div className="flex min-h-dvh flex-col bg-void">
       <SkipLink />
       <PublicHeader />
 
       <main id="main-content" className="flex-1">
-        <Suspense fallback={<RouteFallback />}>
-          <Outlet />
-        </Suspense>
+        <Suspense fallback={<RouteFallback />}>{children ?? <Outlet />}</Suspense>
       </main>
 
       <footer className="border-t border-line bg-surface-sunken">

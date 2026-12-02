@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { PasswordInput } from '@/components/ui/PasswordInput';
 import { Select } from '@/components/ui/Select';
+import { useDocumentTitle } from '@/hooks/use-document-title';
 import { cn } from '@/lib/utils';
 import { isPasswordValid, isValidEmail, MIN_PASSWORD_LENGTH, passwordRequirements } from '@/lib/validation';
 import { isMockApi, toApiError } from '@/services';
@@ -25,6 +26,7 @@ interface FieldErrors {
 }
 
 export default function RegisterPage() {
+  useDocumentTitle('Register');
   const { signUp } = useAuth();
   const navigate = useNavigate();
 

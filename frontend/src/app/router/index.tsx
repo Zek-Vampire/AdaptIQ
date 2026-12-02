@@ -8,7 +8,7 @@ import LandingPage from '@/features/landing/LandingPage';
 import { AppLayout } from '../layouts/AppLayout';
 import { PublicLayout } from '../layouts/PublicLayout';
 
-import NotFoundPage from './NotFoundPage';
+import { NotFoundRoute } from './NotFoundPage';
 
 /*
  * Only the landing page is part of the entry bundle: it is the public first
@@ -50,7 +50,6 @@ export const routes: RouteObject[] = [
           { path: 'register', element: <RegisterPage /> },
         ],
       },
-      { path: '*', element: <NotFoundPage /> },
     ],
   },
   {
@@ -74,6 +73,8 @@ export const routes: RouteObject[] = [
       },
     ],
   },
+  // Catch-all: public by route, shell chosen from the session in NotFoundRoute.
+  { path: '*', element: <NotFoundRoute /> },
 ];
 
 export const router = createBrowserRouter(routes);

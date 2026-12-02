@@ -6,6 +6,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { PasswordInput } from '@/components/ui/PasswordInput';
+import { useDocumentTitle } from '@/hooks/use-document-title';
 import { isValidEmail } from '@/lib/validation';
 import { isMockApi, toApiError } from '@/services';
 
@@ -18,6 +19,7 @@ interface FieldErrors {
 }
 
 export default function LoginPage() {
+  useDocumentTitle('Login');
   const { signIn } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();

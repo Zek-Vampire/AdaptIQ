@@ -21,9 +21,14 @@ import { useMastery, useSkill, useSkills } from './useSkills';
 
 export default function SkillDetailPage() {
   const { id } = useParams<{ id: string }>();
-  useDocumentTitle('Skill');
 
   const skill = useSkill(id);
+  const skillError = skill.isError ? toApiError(skill.error) : null;
+  // The loaded skill names the tab; the fallbacks describe the state while it
+  // is loading, missing, or unavailable, so the title is never left blank.
+  useDocumentTitle(
+    skill.data?.name ?? (skillError ? (skillError.status === 404 ? 'Skill not found' : 'Skill unavailable') : 'Skill'),
+  );
   const allSkills = useSkills();
   const mastery = useMastery();
 
@@ -40,20 +45,40 @@ export default function SkillDetailPage() {
     return <LoadingPanel label="Loading skill" className="mt-2" />;
   }
 
-  if (skill.isError) {
+  if (skillError) {
+    // A 404 cannot resolve on a retry: the slug does not exist. Point at the
+    // catalogue instead. Transient failures keep their retry action.
+    if (skillError.status === 404) {
+      return (
+        <EmptyState
+          className="mt-2"
+          title="Skill not found"
+          description={`No skill matches “${id}”. It may have been renamed or removed from the catalogue.`}
+          action={<Link to="/skills" className={buttonStyles('secondary', 'sm')}>Browse all skills</Link>}
+        />
+      );
+    }
+
     return (
       <ErrorState
         className="mt-2"
         title="Skill unavailable"
-        message={toApiError(skill.error).message}
-        requestId={toApiError(skill.error).requestId}
+        message={skillError.message}
+        requestId={skillError.requestId}
         onRetry={() => void skill.refetch()}
       />
     );
   }
 
   if (!skill.data) {
-    return <EmptyState className="mt-2" title="Skill not found" description="This skill is not in the catalogue." />;
+    return (
+      <EmptyState
+        className="mt-2"
+        title="Skill not found"
+        description="This skill is not in the catalogue."
+        action={<Link to="/skills" className={buttonStyles('secondary', 'sm')}>Browse all skills</Link>}
+      />
+    );
   }
 
   const current = skill.data;

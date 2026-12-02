@@ -1,4 +1,5 @@
 import { Suspense, useState } from 'react';
+import type { ReactNode } from 'react';
 import { Outlet, useNavigate } from 'react-router-dom';
 
 import { RouteFallback, SkipLink } from '@/components/common/Feedback';
@@ -7,7 +8,12 @@ import { AppTopbar } from '@/components/navigation/AppTopbar';
 import { MobileNav } from '@/components/navigation/MobileNav';
 import { useAuth } from '@/features/auth/AuthContext';
 
-export function AppLayout() {
+export interface AppLayoutProps {
+  /** Rendered instead of the route's `<Outlet />` (used by the not-found shell). */
+  children?: ReactNode;
+}
+
+export function AppLayout({ children }: AppLayoutProps = {}) {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const { user, signOut } = useAuth();
   const navigate = useNavigate();
@@ -34,9 +40,7 @@ export function AppLayout() {
           id="main-content"
           className="mx-auto w-full max-w-[1440px] px-4 pb-20 pt-5 md:px-6 lg:px-8"
         >
-          <Suspense fallback={<RouteFallback />}>
-            <Outlet />
-          </Suspense>
+          <Suspense fallback={<RouteFallback />}>{children ?? <Outlet />}</Suspense>
         </main>
       </div>
 

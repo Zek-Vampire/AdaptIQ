@@ -1,0 +1,261 @@
+@import 'tailwindcss';
+
+/* =====================================================================
+   ADAPTIQ design tokens
+   Source of truth: Documents/02_UI_Rulebook.docx
+   Palette is restricted to the six brand colours plus derived tints and
+   neutrals, so no new hues leak into the product.
+   ===================================================================== */
+@theme {
+  /* Brand colours */
+  --color-brand: #168bff;
+  --color-brand-strong: #0d74db;
+  --color-brand-hover: #3d9fff;
+  --color-brand-soft: #168bff14;
+  --color-brand-line: #168bff40;
+
+  --color-danger: #f02d3a;
+  /* Lighter crimson tint used for error *text*: the base crimson is a fill
+     colour and only reaches 4.2:1 on the charcoal surface, below AA at the
+     small sizes it is used at. */
+  --color-danger-text: #ff5a64;
+  --color-danger-soft: #f02d3a14;
+  --color-danger-line: #f02d3a40;
+
+  /* Backgrounds and surfaces */
+  --color-void: #080b10;
+  --color-surface-sunken: #0d1219;
+  --color-surface: #151b24;
+  --color-surface-raised: #1a222e;
+  --color-surface-overlay: #1d2634;
+
+  /* Borders */
+  --color-line: #222b38;
+  --color-line-strong: #313d4e;
+
+  /* Text */
+  --color-ice: #f1f5fa;
+  --color-muted: #8793a5;
+  /* De-emphasised but still legible: >=4.5:1 on every surface token, including
+     overlays, so helper and placeholder text stay readable. */
+  --color-muted-dim: #828fa1;
+
+  /* Typography */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --text-2xs: 0.6875rem; /* 11px */
+  --text-2xs--line-height: 0.95rem;
+  --text-xs: 0.75rem; /* 12px helper */
+  --text-xs--line-height: 1.05rem;
+  --text-sm: 0.8125rem; /* 13px helper */
+  --text-sm--line-height: 1.2rem;
+  --text-base: 0.9375rem; /* 15px body */
+  --text-base--line-height: 1.55rem;
+  --text-md: 1rem; /* 16px body */
+  --text-md--line-height: 1.65rem;
+  --text-lg: 1.125rem; /* 18px section */
+  --text-lg--line-height: 1.6rem;
+  --text-xl: 1.25rem; /* 20px section */
+  --text-xl--line-height: 1.75rem;
+  --text-2xl: 1.375rem; /* 22px section */
+  --text-2xl--line-height: 1.9rem;
+  --text-3xl: 1.75rem; /* 28px page title */
+  --text-3xl--line-height: 2.15rem;
+  --text-4xl: 2rem; /* 32px page title */
+  --text-4xl--line-height: 2.4rem;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-2xl: 24px;
+
+  /* Shadows — controlled, never glowing */
+  --shadow-subtle: 0 1px 2px 0 rgb(0 0 0 / 0.45);
+  --shadow-raised: 0 12px 28px -18px rgb(0 0 0 / 0.85);
+  --shadow-overlay: 0 32px 72px -32px rgb(0 0 0 / 0.9);
+
+  /* Motion */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  /* Breakpoints (documented for reference)
+     mobile  < 768px   -> base
+     tablet  768–1023  -> md:
+     desktop >= 1024   -> lg:                                                  */
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+}
+
+/* =====================================================================
+   Base
+   ===================================================================== */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--color-void);
+    color: var(--color-ice);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  #root {
+    min-height: 100dvh;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-brand) 32%, transparent);
+    color: var(--color-ice);
+  }
+
+  /* Never allow accidental horizontal scrolling on small screens. */
+  html,
+  body {
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+    letter-spacing: -0.01em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+
+  /* Keep form controls readable on touch devices (>=16px avoids iOS zoom). */
+  input,
+  textarea,
+  select,
+  button {
+    font: inherit;
+  }
+
+  @media (max-width: 48rem) {
+    input,
+    textarea,
+    select {
+      font-size: var(--text-md);
+    }
+  }
+}
+
+/* =====================================================================
+   Small shared helpers
+   ===================================================================== */
+@layer components {
+  .scrollbar-slim {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-strong) transparent;
+  }
+
+  .scrollbar-slim::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .scrollbar-slim::-webkit-scrollbar-thumb {
+    background-color: var(--color-line-strong);
+    border-radius: 999px;
+  }
+
+  .scrollbar-slim::-webkit-scrollbar-track {
+    background-color: transparent;
+  }
+
+  /* Thin technical grid used behind hero and graph surfaces. */
+  .grid-surface {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.028) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.028) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+
+  .hide-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* React Flow ships 26px controls in an unlayered stylesheet, which outranks
+     this cascade layer; the size therefore needs !important to hold. */
+  .react-flow__controls-button {
+    width: 44px !important;
+    height: 44px !important;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .react-flow__controls-button svg {
+    max-width: 18px;
+    max-height: 18px;
+  }
+
+  /* React Flow's attribution link sits on a translucent grey plate that pushed
+     its 10px label under 4.5:1; drop the plate and lighten the label. */
+  .react-flow__attribution {
+    background: transparent !important;
+  }
+
+  .react-flow__attribution a {
+    color: #a7b4c4 !important;
+  }
+
+  /* Coding Lab split: stacked below lg, resizable columns above lg. The width
+     is a CSS variable set from the drag handle's state. */
+  .coding-split {
+    display: grid;
+    gap: 1rem;
+  }
+
+  @media (min-width: 64rem) {
+    .coding-split {
+      grid-template-columns: var(--problem-width, 25rem) 0.75rem minmax(0, 1fr);
+      gap: 0;
+      align-items: stretch;
+    }
+  }
+}
+
+/* Explicit in-product preference (Settings → Reduce motion). */
+[data-reduce-motion='true'] *,
+[data-reduce-motion='true'] *::before,
+[data-reduce-motion='true'] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Honour reduced-motion preferences across the whole product. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

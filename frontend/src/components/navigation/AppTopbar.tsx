@@ -30,7 +30,7 @@ export function AppTopbar({ onOpenMobileNav, onSignOut, displayName, email }: Ap
           </IconButton>
         </span>
         <span className="md:hidden">
-          <Logo compact size="sm" />
+          <Logo variant="icon" size="sm" />
         </span>
         <span className="hidden text-sm text-muted md:block">
           {isMockApi ? 'Local development environment' : 'Connected to ADAPTIQ API'}

@@ -34,10 +34,10 @@ export function AppSidebar() {
     >
       <div className="flex h-16 shrink-0 items-center border-b border-line px-2.5 md:justify-center lg:justify-start lg:px-5">
         <span className="lg:hidden">
-          <Logo compact size="sm" />
+          <Logo variant="icon" size="sm" />
         </span>
         <span className="hidden lg:inline">
-          <Logo size="sm" />
+          <Logo variant="compact" size="sm" />
         </span>
       </div>
 

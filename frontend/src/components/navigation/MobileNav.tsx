@@ -61,7 +61,7 @@ export function MobileNav({ open, onClose, onSignOut, userLabel }: MobileNavProp
         className="absolute inset-y-0 left-0 flex w-[86%] max-w-xs flex-col border-r border-line bg-surface-sunken shadow-overlay outline-none"
       >
         <div className="flex h-16 shrink-0 items-center justify-between border-b border-line px-4">
-          <Logo size="sm" />
+          <Logo variant="full" size="sm" />
           <IconButton label="Close navigation" size="sm" onClick={onClose}>
             <X aria-hidden="true" className="size-4" />
           </IconButton>

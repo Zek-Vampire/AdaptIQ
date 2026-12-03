@@ -56,7 +56,7 @@ export function PublicLayout({ children }: PublicLayoutProps = {}) {
         <div className="mx-auto w-full max-w-6xl px-4 py-10 md:px-6 md:py-12">
           <div className="grid gap-8 md:grid-cols-[minmax(0,1.3fr)_repeat(3,minmax(0,1fr))]">
             <div className="max-w-xs space-y-3">
-              <Logo size="sm" />
+              <Logo variant="full" size="sm" />
               <p className="text-sm text-muted">
                 An adaptive learning platform for programming and data structures &amp; algorithms. Learn. Adapt.
                 Master.

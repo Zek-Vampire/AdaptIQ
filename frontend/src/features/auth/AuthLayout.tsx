@@ -65,7 +65,7 @@ export function AuthLayout({
       <div className="mx-auto w-full max-w-lg lg:max-w-none">
         <Card variant="elevated" className="p-5 md:p-6">
           <div className="lg:hidden">
-            <Logo size="sm" />
+            <Logo variant="full" size="sm" />
           </div>
 
           <h1 className="mt-4 text-2xl font-semibold text-ice lg:mt-0">{title}</h1>

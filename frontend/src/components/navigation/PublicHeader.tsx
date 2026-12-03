@@ -20,7 +20,7 @@ export function PublicHeader() {
           className="inline-flex min-h-11 items-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-void"
           aria-label="ADAPTIQ home"
         >
-          <Logo size="sm" />
+          <Logo variant="full" size="sm" />
         </Link>
 
         <nav aria-label="Public navigation" className="hidden items-center gap-6 md:flex">

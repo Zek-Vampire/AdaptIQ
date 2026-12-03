@@ -1,9 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
-  <rect width="32" height="32" rx="7" fill="#080B10"/>
-  <rect x="0.5" y="0.5" width="31" height="31" rx="6.5" fill="none" stroke="#168BFF" stroke-opacity="0.35"/>
-  <path d="M8 22.5 13 17l4.5 3L24 9.5" fill="none" stroke="#168BFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="8" cy="22.5" r="2.4" fill="#168BFF"/>
-  <circle cx="13" cy="17" r="2" fill="#151B24" stroke="#168BFF" stroke-width="1.6"/>
-  <circle cx="17.5" cy="20" r="2" fill="#151B24" stroke="#168BFF" stroke-width="1.6"/>
-  <circle cx="24" cy="9.5" r="2.4" fill="#F1F5FA"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>ADAPTIQ</title>
+  <rect width="64" height="64" rx="14" fill="#080B10"/>
+  <rect x="0.5" y="0.5" width="63" height="63" rx="13.5" fill="none" stroke="#168BFF" stroke-opacity="0.28"/>
+  <defs>
+    <linearGradient id="aiq-silver" x1="30" y1="14" x2="80" y2="70" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F1F5FA"/>
+      <stop offset="1" stop-color="#C4D2E4"/>
+    </linearGradient>
+    <linearGradient id="aiq-blue" x1="104" y1="16" x2="196" y2="86" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#00D4FF"/>
+      <stop offset="0.55" stop-color="#168BFF"/>
+      <stop offset="1" stop-color="#0D74DB"/>
+    </linearGradient>
+    <linearGradient id="aiq-orbit" x1="12" y1="80" x2="200" y2="42" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#00D4FF"/>
+      <stop offset="1" stop-color="#168BFF" stop-opacity="0.45"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(2 18.5) scale(0.29412)">
+    <path d="M12 80C56 90 136 88 200 42" fill="none" stroke="url(#aiq-orbit)" stroke-width="4.4" stroke-linecap="round"/>
+    <path d="M37 31L50 56H24Z" fill="url(#aiq-blue)"/>
+    <path fill-rule="evenodd" d="M31 15H43L69 71H3ZM37 33L48 54H26Z" fill="url(#aiq-silver)"/>
+    <path d="M84 14H96L90 70H78Z" fill="url(#aiq-silver)"/>
+    <path fill-rule="evenodd" d="M121 16H153A17 17 0 0 1 170 33V49A17 17 0 0 1 153 66H121A17 17 0 0 1 104 49V33A17 17 0 0 1 121 16ZM127 29H147A9 9 0 0 1 156 38V44A9 9 0 0 1 147 53H127A9 9 0 0 1 118 44V38A9 9 0 0 1 127 29Z" fill="url(#aiq-blue)"/>
+    <path d="M158 50L200 88L184 92L146 56Z" fill="url(#aiq-blue)"/>
+    <path d="M96 0C97.2 3.6 98.9 5.3 103 6.4C98.9 7.5 97.2 9.2 96 12.8C94.8 9.2 93.1 7.5 89 6.4C93.1 5.3 94.8 3.6 96 0Z" fill="url(#aiq-blue)"/>
+  </g>
 </svg>

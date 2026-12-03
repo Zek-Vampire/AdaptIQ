@@ -88,6 +88,10 @@ export function MobileNav({ open, onClose, onSignOut, userLabel }: MobileNavProp
                           <>
                             <Icon aria-hidden="true" className={cn('size-[18px]', isActive && 'text-brand')} />
                             <span className="truncate">{item.label}</span>
+                            {/* Decorative AI marker; the label names the item. */}
+                            {item.aiAccent ? (
+                              <span aria-hidden="true" className="ml-auto size-1.5 shrink-0 rounded-full bg-accent" />
+                            ) : null}
                           </>
                         )}
                       </NavLink>

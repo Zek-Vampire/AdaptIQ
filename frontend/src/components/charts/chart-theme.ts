@@ -7,6 +7,8 @@
  */
 export const chartColors = {
   brand: '#168BFF',
+  /** Secondary accent for AI-derived highlights; never the main series. */
+  accent: '#FF6A00',
   brandMuted: '#2A3444',
   danger: '#F02D3A',
   slate: '#8793A5',

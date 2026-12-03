@@ -103,7 +103,7 @@ export default function RecommendationsPage() {
                   {item.skillName}
                 </Link>
                 <Badge variant="outline">{CATEGORY_LABELS[category]}</Badge>
-                <Badge variant="brand">{RECOMMENDATION_REASON_LABELS[item.reasonCode]}</Badge>
+                <Badge variant="accent">{RECOMMENDATION_REASON_LABELS[item.reasonCode]}</Badge>
                 <Badge variant={badge.variant}>{badge.label}</Badge>
               </div>
 

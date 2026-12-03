@@ -95,6 +95,11 @@ function SidebarLink({ item }: { item: NavItem }) {
           />
           <Icon aria-hidden="true" className={cn('size-[18px] shrink-0', isActive ? 'text-brand' : 'text-current')} />
           <span className="hidden truncate lg:inline">{item.label}</span>
+          {/* Orange AI marker; the label already names the destination, so the
+              dot is decorative and hidden from assistive technology. */}
+          {item.aiAccent ? (
+            <span aria-hidden="true" className="ml-auto size-1.5 shrink-0 rounded-full bg-accent" />
+          ) : null}
         </>
       )}
     </NavLink>

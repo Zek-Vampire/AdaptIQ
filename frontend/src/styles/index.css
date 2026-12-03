@@ -14,6 +14,15 @@
   --color-brand-soft: #168bff14;
   --color-brand-line: #168bff40;
 
+  /* Secondary accent — Neon Orange. Blue is still the primary brand colour;
+     this ramp only marks AI-powered and action surfaces. Like the blue ramp it
+     is one hue plus derived tints, so the palette grows by no new colours. */
+  --color-accent: #ff6a00;
+  --color-accent-strong: #d95800;
+  --color-accent-hover: #ff8633;
+  --color-accent-soft: #ff6a0014;
+  --color-accent-line: #ff6a0040;
+
   --color-danger: #f02d3a;
   /* Lighter crimson tint used for error *text*: the base crimson is a fill
      colour and only reaches 4.2:1 on the charcoal surface, below AA at the

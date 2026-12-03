@@ -34,7 +34,7 @@ export function ExecutionStatusStrip({ status, className }: ExecutionStatusStrip
                 current
                   ? isFailed
                     ? 'border-danger bg-danger-soft text-danger'
-                    : 'border-brand bg-brand-soft text-brand'
+                    : 'border-accent bg-accent-soft text-accent'
                   : reached
                     ? 'border-brand-line bg-brand/15 text-brand'
                     : 'border-line bg-surface text-muted-dim',

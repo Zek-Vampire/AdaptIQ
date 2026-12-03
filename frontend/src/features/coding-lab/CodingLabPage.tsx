@@ -421,7 +421,7 @@ export default function CodingLabPage() {
 
                   <div className="flex flex-wrap gap-2 md:justify-end">
                     <Button
-                      variant="secondary"
+                      variant="accent"
                       onClick={handleRun}
                       loading={run.isPending}
                       disabled={!isMockApi || busy}

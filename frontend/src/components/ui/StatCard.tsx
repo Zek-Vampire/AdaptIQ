@@ -7,7 +7,7 @@ export interface StatCardProps {
   value: string | number;
   note?: string;
   icon?: ReactNode;
-  accent?: 'default' | 'brand' | 'danger';
+  accent?: 'default' | 'brand' | 'accent' | 'danger';
   className?: string;
 }
 
@@ -24,9 +24,11 @@ export function StatCard({ label, value, note, icon, accent = 'default', classNa
               'flex size-7 shrink-0 items-center justify-center rounded-sm border',
               accent === 'brand'
                 ? 'border-brand-line bg-brand-soft text-brand'
-                : accent === 'danger'
-                  ? 'border-danger-line bg-danger-soft text-danger'
-                  : 'border-line bg-surface-raised text-muted',
+                : accent === 'accent'
+                  ? 'border-accent-line bg-accent-soft text-accent'
+                  : accent === 'danger'
+                    ? 'border-danger-line bg-danger-soft text-danger'
+                    : 'border-line bg-surface-raised text-muted',
             )}
           >
             {icon}

@@ -1,4 +1,14 @@
-import { Area, AreaChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import {
+  Area,
+  AreaChart,
+  CartesianGrid,
+  Legend,
+  ReferenceDot,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from 'recharts';
 
 import { EmptyState } from '@/components/ui/States';
 import { formatPercent } from '@/lib/utils';
@@ -75,6 +85,17 @@ export function MasteryTrendChart({ data, height = 260 }: MasteryTrendChartProps
             fill="transparent"
             dot={false}
             activeDot={{ r: 3, strokeWidth: 0, fill: chartColors.slate }}
+          />
+          {/* The latest estimate carries the orange accent: it is the point the
+              next recommendation is derived from. The series stay blue and
+              slate, so the accent never replaces the mastery line. */}
+          <ReferenceDot
+            x={data[data.length - 1].label}
+            y={data[data.length - 1].masteryProbability}
+            r={3.5}
+            fill={chartColors.accent}
+            stroke={chartColors.surface}
+            strokeWidth={2}
           />
         </AreaChart>
       </ResponsiveContainer>

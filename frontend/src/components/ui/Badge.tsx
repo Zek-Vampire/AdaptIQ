@@ -2,11 +2,14 @@ import type { HTMLAttributes } from 'react';
 
 import { cn } from '@/lib/utils';
 
-export type BadgeVariant = 'brand' | 'neutral' | 'danger' | 'outline';
+export type BadgeVariant = 'brand' | 'accent' | 'neutral' | 'danger' | 'outline';
 export type BadgeSize = 'sm' | 'md';
 
 const variantClasses: Record<BadgeVariant, string> = {
   brand: 'border-brand-line bg-brand-soft text-brand',
+  // The AI/action accent: a small written reason or indicator, never the
+  // badge for ordinary metadata.
+  accent: 'border-accent-line bg-accent-soft text-accent',
   neutral: 'border-line-strong bg-surface-raised text-ice',
   danger: 'border-danger-line bg-danger-soft text-danger-text',
   outline: 'border-line bg-transparent text-muted',

@@ -39,7 +39,7 @@ function ItemMarker({ item }: { item: LearningPathItem }) {
         item.status === 'completed'
           ? 'border-brand bg-brand text-void'
           : item.status === 'in_progress'
-            ? 'border-brand-line bg-brand-soft text-brand'
+            ? 'border-accent bg-accent-soft text-accent'
             : item.status === 'locked'
               ? 'border-line bg-surface text-muted-dim'
               : 'border-line-strong bg-surface text-muted',

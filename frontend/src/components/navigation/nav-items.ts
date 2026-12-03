@@ -10,6 +10,12 @@ export interface NavItem {
   description: string;
   icon: LucideIcon;
   end?: boolean;
+  /**
+   * Marks a destination whose suggestions come from the learning engine, so the
+   * rail can show the orange AI marker beside it. Decorative only: the label
+   * still names the destination.
+   */
+  aiAccent?: boolean;
 }
 
 export interface NavGroup {
@@ -39,7 +45,13 @@ export const navGroups: NavGroup[] = [
     label: 'Practice',
     items: [
       { to: '/coding-lab', label: 'Coding Lab', description: 'Solve and submit', icon: Code2 },
-      { to: '/recommendations', label: 'Recommendations', description: 'What to do next', icon: Sparkles },
+      {
+        to: '/recommendations',
+        label: 'Recommendations',
+        description: 'What to do next',
+        icon: Sparkles,
+        aiAccent: true,
+      },
     ],
   },
   {

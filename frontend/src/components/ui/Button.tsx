@@ -3,7 +3,7 @@ import type { ButtonHTMLAttributes, ReactNode } from 'react';
 
 import { cn } from '@/lib/utils';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
+export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'accent';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 /*
@@ -21,6 +21,11 @@ const variantClasses: Record<ButtonVariant, string> = {
   primary: 'bg-brand text-void hover:bg-brand-hover active:bg-brand-strong',
   secondary:
     'border border-line-strong bg-surface text-ice hover:border-brand-line hover:bg-surface-raised active:bg-surface-overlay',
+  // Secondary CTA for AI-derived actions. Outlined rather than filled: an
+  // orange fill beside the blue primary would compete with it, and the hover
+  // state stays a soft tint so the product never shows a large orange plate.
+  accent:
+    'border border-accent-line bg-transparent text-accent hover:border-accent hover:bg-accent-soft active:border-accent-strong hover:text-accent-hover',
   ghost: 'text-muted hover:bg-surface hover:text-ice active:bg-surface-raised',
   // Dark label on crimson: ice white on #F02D3A is only 3.7:1. The lighter
   // hover tint keeps the dark label above 6:1.

@@ -125,6 +125,7 @@ export default function DashboardPage() {
               value={`${summary.totals.currentStreakDays}d`}
               note="Consecutive practice days"
               icon={<Flame className="size-3.5" />}
+              accent="accent"
             />
             <StatCard
               label="Study time"
@@ -166,9 +167,12 @@ export default function DashboardPage() {
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
         {/* Mastery trend */}
         <Card>
-          <CardHeader actions={<Badge variant="outline">Mastery vs confidence</Badge>}>
+                      <CardHeader actions={<Badge variant="outline">Mastery vs confidence</Badge>}>
             <CardTitle>Mastery trend</CardTitle>
-            <CardDescription>Rolling estimate across tracked skills, with the confidence behind it.</CardDescription>
+            <CardDescription>
+              Rolling estimate across tracked skills, with the confidence behind it. The orange point is the latest
+              estimate.
+            </CardDescription>
           </CardHeader>
           <CardContent>
             {analytics.isLoading ? (
@@ -184,7 +188,9 @@ export default function DashboardPage() {
         {/* Next step */}
         <div className="space-y-4">
           <Card>
-            <CardHeader actions={<TrendingUp aria-hidden="true" className="size-4 text-brand" />}>
+            {/* Orange carries the AI-derived part of the card: the suggestion
+                itself, its reason and its CTA. The skill name stays blue. */}
+            <CardHeader actions={<TrendingUp aria-hidden="true" className="size-4 text-accent" />}>
               <CardTitle>Next best step</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
@@ -194,10 +200,10 @@ export default function DashboardPage() {
                 <>
                   <div className="flex flex-wrap items-center gap-2">
                     <Badge variant="brand">{nextRecommendation.skillName}</Badge>
-                    <Badge variant="outline">{nextRecommendation.reasonCode.replace(/_/g, ' ')}</Badge>
+                    <Badge variant="accent">{nextRecommendation.reasonCode.replace(/_/g, ' ')}</Badge>
                   </div>
                   <p className="text-sm text-muted">{nextRecommendation.reasonText}</p>
-                  <Link to="/recommendations" className={buttonStyles('secondary', 'sm')}>
+                  <Link to="/recommendations" className={buttonStyles('accent', 'sm')}>
                     Review recommendation
                     <ArrowRight aria-hidden="true" className="size-3.5" />
                   </Link>
